@@ -200,7 +200,7 @@ function istegiOku() {
 
 function seridiOynat(istek) {
   sec(".uyan-sayisi").textContent = istekBosMu(istek) ? YAPIMLAR.length : sonuc.tam.length;
-  const kareler = sira.length > 1 ? sira.map((oneri) => oneri.yapim) : YAPIMLAR.slice(13);
+  const kareler = sira.length > 1 ? sira.map((oneri) => oneri.yapim) : YAPIMLAR.slice(25);
   hepsiniSec(".kare-kapak").forEach((kare, i) => kapagiDoldur(kare, kareler[i], false));
 
   oynat(sec(".kareler"), [{ transform: "var(--kare-ilerle)" }, { transform: "none" }], { duration: 520 });

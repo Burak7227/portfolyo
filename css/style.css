@@ -1571,8 +1571,10 @@ dd {
 .alt-ic {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 4px 32px;
   padding-block: 26px;
+  text-align: center;
 }
 
 .alt-serit {
@@ -1736,7 +1738,7 @@ main {
   }
 
   .alt-ic {
-    padding-right: 80px;
+    padding-inline: 56px;
   }
 }
 

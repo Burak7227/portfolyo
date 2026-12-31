@@ -4,6 +4,7 @@ function sadelestir(metin) {
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .replace(/ı/g, "i")
+    .replace(/\bii\b/g, "2")
     .replace(/(\d)[.,](\d)/g, "$1 $2")
     .replace(/['’.]/g, "")
     .replace(/[^a-z0-9]+/g, " ")
@@ -93,7 +94,7 @@ function sozluguKur() {
   sozlugeEkle("uzun", 0, { cins: "uzun", ad: "uzun" });
 
   ["yeni", "güncel", "son yıllar"].forEach((k) => sozlugeEkle(k, 0, donemHedefi("yeni", 2018, 2100)));
-  ["eski", "klasik"].forEach((k) => sozlugeEkle(k, 0, donemHedefi("eski", 1900, 1989)));
+  ["eski", "klasik", "siyah beyaz"].forEach((k) => sozlugeEkle(k, 0, donemHedefi("eski", 1900, 1989)));
   ["altmış", "yetmiş", "seksen", "doksan"].forEach((kelime, i) => {
     sozlugeEkle(kelime, 0, onYilHedefi(1960 + i * 10));
   });
@@ -138,7 +139,8 @@ function harfFarki(a, b) {
 
 function ekliHarfFarki(kelime, kok) {
   const farklar = [kelime.length, kok.length - 1, kok.length, kok.length + 1]
-    .filter((boy) => boy > 3 && boy <= kelime.length && EKLER.test(kelime.slice(boy)))
+    .filter((boy) => boy > 3 && boy <= kelime.length && (kok.length > 5 || boy === kelime.length))
+    .filter((boy) => EKLER.test(kelime.slice(boy)))
     .map((boy) => harfFarki(kelime.slice(0, boy), kok));
   return Math.min(...farklar);
 }
@@ -150,7 +152,7 @@ function yazimHatasiBul(kelimeler, i, enAzAdet) {
     parca += kelimeler[i + adet - 1];
     if (adet < enAzAdet) continue;
     for (const kayit of ARAMA_SOZLUGU.values()) {
-      const enAz = adet > 1 ? 8 : kayit.sira === 1 ? 6 : 5;
+      const enAz = adet > 1 ? 8 : kayit.sira === 0 ? 5 : 6;
       if (parca.length < 5 || kayit.kok.length < enAz || kayit.kok[0] !== parca[0]) continue;
       const fark = ekliHarfFarki(parca, kayit.kok);
       const sinir = kayit.kok.length >= 8 ? 2 : 1;
@@ -322,7 +324,7 @@ const PUANLAYICILAR = {
   yabanci: (yapim) => Number(!yapim.yerli),
   kisa: (yapim) => Number(kisaMi(yapim)),
   uzun: (yapim) => Number(uzunMu(yapim)),
-  mini: (yapim) => Number(yapim.tur === "dizi" && yapim.sezon === 1 && yapim.bolumSayisi <= 13),
+  mini: (yapim) => Number(yapim.tur === "dizi" && !yapim.devam && yapim.sezon === 1 && yapim.bolumSayisi <= 13),
   sure: (yapim, { enAz, enCok }) => Number(sureBul(yapim) >= enAz && sureBul(yapim) <= enCok),
   donem: (yapim, { ad, bas, son }) => Number((yapim.yil >= bas && yapim.yil <= son) || yapim.ad.includes(ad)),
 };

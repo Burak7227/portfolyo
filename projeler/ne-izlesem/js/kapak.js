@@ -785,7 +785,7 @@ const TEMA_DESENI = {
   hafıza: ["sicak", "girdap"],
   rüya: ["gece", "girdap"],
   hapishane: ["toprak", "pencere"],
-  Osmanlı: ["toprak", "kemer"],
+  "vahşi batı": ["toprak", "ufuk"],
   "Antik Roma": ["sicak", "kemer"],
   kraliyet: ["gece", "kemer"],
   "Orta Çağ": ["toprak", "kemer"],
@@ -796,8 +796,7 @@ const TEMA_DESENI = {
   hayvanlar: ["neseli", "katman"],
   mafya: ["karanlik", "kent", "lamba"],
   soygun: ["gece", "kent", "lamba"],
-  mahalle: ["neseli", "kent"],
-  İstanbul: ["sicak", "kent"],
+  komşuluk: ["neseli", "kent"],
   hastane: ["gece", "pencere"],
   okul: ["neseli", "karo"],
 };
