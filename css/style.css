@@ -1511,10 +1511,27 @@ dd {
 
 .sonuc {
   margin: 24px 0 0;
+  overflow-wrap: anywhere;
 }
 
 .sonuc:empty {
   display: none;
+}
+
+.form-yedek {
+  margin: 18px 0 0;
+}
+
+.form-yedek button {
+  padding: 0 0 3px;
+  border: 0;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sinir {
+  font-weight: 400;
 }
 
 .sonuc-basarili,
@@ -1618,7 +1635,7 @@ main {
   .iki-sutun,
   .iletisim,
   .sahne-ic {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 44px;
   }
 

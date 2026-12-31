@@ -27,6 +27,12 @@ function temaDugmesiniKur() {
     if (!document.startViewTransition || azHareket()) temayiDegistir();
     else document.startViewTransition(temayiDegistir);
   });
+  window.addEventListener("pageshow", (olay) => {
+    const kayitli = depodanOku(TEMA_ANAHTARI);
+    if (!olay.persisted || !kayitli) return;
+    kok.dataset.tema = kayitli;
+    etiketiYaz();
+  });
   etiketiYaz();
 }
 

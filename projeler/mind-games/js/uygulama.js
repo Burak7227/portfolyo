@@ -36,6 +36,12 @@ function temaDugmesiniKur() {
     if (!document.startViewTransition || azHareket.matches) temayiDegistir();
     else document.startViewTransition(temayiDegistir);
   });
+  window.addEventListener("pageshow", (olay) => {
+    const kayitli = kayitliTemayiOku();
+    if (!olay.persisted || !kayitli) return;
+    kok.dataset.tema = kayitli;
+    etiketiGuncelle();
+  });
   etiketiGuncelle();
 }
 
@@ -56,7 +62,13 @@ function resimYap(adres, genislik, yukseklik) {
   return resim;
 }
 
-const sadelestir = (yazi) => yazi.toLocaleLowerCase("tr").trim();
+const sadelestir = (yazi) =>
+  yazi
+    .toLocaleLowerCase("tr")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/ı/g, "i")
+    .trim();
 
 const kapakAdresi = (oyun) => `gorseller/kapaklar/${oyun.kod}.webp`;
 

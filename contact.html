@@ -94,7 +94,15 @@
           <form id="iletisim-formu" class="form" novalidate>
             <div class="alan">
               <label for="ad">Ad soyad</label>
-              <input id="ad" name="ad" type="text" autocomplete="name" aria-describedby="ad-hata" required />
+              <input
+                id="ad"
+                name="ad"
+                type="text"
+                autocomplete="name"
+                maxlength="60"
+                aria-describedby="ad-hata"
+                required
+              />
               <p id="ad-hata" class="hata"></p>
             </div>
             <div class="alan">
@@ -104,6 +112,7 @@
                 name="eposta"
                 type="email"
                 autocomplete="email"
+                maxlength="100"
                 aria-describedby="eposta-hata"
                 required
               />
@@ -111,20 +120,30 @@
             </div>
             <div class="alan">
               <label for="konu">Konu</label>
-              <input id="konu" name="konu" type="text" aria-describedby="konu-hata" required />
+              <input id="konu" name="konu" type="text" maxlength="100" aria-describedby="konu-hata" required />
               <p id="konu-hata" class="hata"></p>
             </div>
             <div class="alan">
-              <label for="mesaj">Mesaj</label>
-              <textarea id="mesaj" name="mesaj" rows="6" aria-describedby="mesaj-hata" required></textarea>
+              <label for="mesaj">Mesaj <span class="sinir">(en fazla 800 harf)</span></label>
+              <textarea
+                id="mesaj"
+                name="mesaj"
+                rows="6"
+                maxlength="800"
+                aria-describedby="mesaj-hata"
+                required
+              ></textarea>
               <p id="mesaj-hata" class="hata"></p>
             </div>
             <button class="dugme dugme-ucan" type="submit">
-              Mesajı gönder<svg class="ikon" viewBox="0 0 24 24" aria-hidden="true">
+              E-postayla gönder<svg class="ikon" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M21 3 10 14M21 3l-7 18-4-7-7-4z" />
               </svg>
             </button>
             <p id="form-sonuc" class="sonuc" role="status"></p>
+            <p id="form-yedek" class="form-yedek" hidden>
+              E-posta uygulaman açılmadı mı? <button class="baglanti" type="button">Mesajı kopyala</button>
+            </p>
           </form>
 
           <aside class="bilgiler">

@@ -47,6 +47,13 @@ function temaDugmesiniKur() {
     });
   });
 
+  window.addEventListener("pageshow", (olay) => {
+    const kayitli = kayitliTemayiOku();
+    if (!olay.persisted || !kayitli) return;
+    kok.dataset.tema = kayitli;
+    etiketiGuncelle();
+  });
+
   etiketiGuncelle();
 }
 
@@ -127,6 +134,7 @@ function menuyuKur() {
 
   window.addEventListener("pageshow", (olay) => {
     if (!olay.persisted) return;
+    menuyuAyarla(false);
     liste.classList.remove("geciyor");
     menu.querySelector(".gidiliyor")?.classList.remove("gidiliyor");
     secili.getAnimations({ subtree: true }).forEach((hareket) => hareket.cancel());
@@ -187,11 +195,34 @@ const BOS_UYARILARI = {
   mesaj: "Mesajını yaz.",
 };
 
+const EPOSTA_BAGI_SINIRI = 2000;
+
+function mesajiHazirla(form) {
+  const { ad, eposta, konu, mesaj } = form.elements;
+  const kime = document.querySelector('.bilgiler a[href^="mailto:"]').getAttribute("href");
+  const baslik = konu.value.trim();
+  const govde = `${mesaj.value.trim()}\n\n${ad.value.trim()}\n${eposta.value.trim()}`;
+  const kodla = (yazi) => encodeURIComponent(yazi.replace(/\n/g, "\r\n"));
+  return {
+    bag: `${kime}?subject=${kodla(baslik)}&body=${kodla(govde)}`,
+    metin: `Kime: ${kime.replace("mailto:", "")}\nKonu: ${baslik}\n\n${govde}`,
+  };
+}
+
+function epostaUygulamasiniAc(bag) {
+  const baglanti = document.createElement("a");
+  baglanti.href = bag;
+  baglanti.click();
+}
+
 function uyariBul(alan) {
   const deger = alan.value.trim();
   if (deger === "") return BOS_UYARILARI[alan.name];
   if (alan.name === "eposta" && !EPOSTA_KURALI.test(deger)) {
     return "Bu e-posta adresi geçerli değil. Örnek: ad@example.com";
+  }
+  if (alan.name === "mesaj" && mesajiHazirla(alan.form).bag.length > EPOSTA_BAGI_SINIRI) {
+    return "Mesajın bir e-postaya sığmıyor, biraz kısalt.";
   }
   return "";
 }
@@ -214,6 +245,9 @@ function formuKur() {
   const sonuc = document.querySelector("#form-sonuc");
   const gonder = form.querySelector(".dugme-ucan");
   const alanlar = [...form.querySelectorAll("input, textarea")];
+  const yedek = document.querySelector("#form-yedek");
+  const kopyala = yedek.querySelector("button");
+  let sonMetin = "";
 
   function sonucuYaz(yazi, sinif) {
     sonuc.textContent = yazi;
@@ -242,15 +276,33 @@ function formuKur() {
     }
 
     const ad = form.elements.ad.value.trim();
+    const { bag, metin } = mesajiHazirla(form);
+    sonMetin = metin;
+    epostaUygulamasiniAc(bag);
     form.reset();
-    sonucuYaz(`Teşekkürler ${ad}, form başarıyla gönderildi.`, "sonuc-basarili");
+    sonucuYaz(
+      `Teşekkürler ${ad}, mesajın hazır. E-posta uygulaman açılınca oradaki gönder düğmesine bas; mesajın ancak o zaman bana ulaşır.`,
+      "sonuc-basarili",
+    );
+    kopyala.textContent = "Mesajı kopyala";
+    yedek.hidden = false;
     dugmeyiOynat("gonderildi");
+  });
+
+  kopyala.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(sonMetin);
+      kopyala.textContent = "Kopyalandı";
+    } catch {
+      kopyala.textContent = "Kopyalanamadı";
+    }
   });
 
   alanlar.forEach((alan) => {
     alan.addEventListener("input", () => {
       if (alan.hasAttribute("aria-invalid")) alaniDenetle(alan);
       if (sonuc.textContent) sonucuYaz("", "");
+      yedek.hidden = true;
     });
   });
 }
