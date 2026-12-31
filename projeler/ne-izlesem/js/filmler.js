@@ -9,6 +9,7 @@ const YAPIMLAR = [
     oyuncular: ["Marlon Brando", "Al Pacino", "James Caan", "Robert Duvall"],
     turler: ["suç", "dram"],
     temalar: ["mafya", "aile bağları", "intikam", "ihanet", "kitap uyarlaması", "karanlık"],
+    afis: "/vseIVRdN4xasYwStQIi6SI7DcEu.jpg",
     ozet: "New York'un güçlü mafya ailelerinden birinin reisi Vito Corleone saldırıya uğrayınca, aile işlerinden uzak durmak isteyen oğlu Michael kendini kavganın tam ortasında bulur.",
   },
   {
@@ -23,6 +24,7 @@ const YAPIMLAR = [
     oyuncular: ["Bryan Cranston", "Aaron Paul", "Anna Gunn", "Dean Norris"],
     turler: ["suç", "dram", "gerilim"],
     temalar: ["uyuşturucu", "öğretmen", "hastalık", "ihanet", "karanlık", "heyecanlı"],
+    afis: "/anFx9aTOOYqgS3v7x3R84Kz67ly.jpg",
     ozet: "Hastalığını öğrenen kimya öğretmeni Walter White, ailesine para bırakabilmek için eski öğrencisi Jesse ile yasa dışı bir işe girer ve giderek değişir.",
   },
   {
@@ -36,6 +38,7 @@ const YAPIMLAR = [
     kadro: "Belgeselde yer alan",
     turler: ["belgesel", "aile"],
     temalar: ["kedi", "hayvanlar", "İstanbul", "sakin", "iç ısıtan"],
+    afis: "/A2tHjuF0bey1AN0NbS9fLXOUH0t.jpg",
     ozet: "İstanbul sokaklarında yaşayan yedi kedinin günlük hayatı, onlara bakan insanların anlattıklarıyla birlikte şehrin sıcak bir portresine dönüşür.",
   },
   {
@@ -48,6 +51,7 @@ const YAPIMLAR = [
     oyuncular: ["Al Pacino", "Robert De Niro", "Val Kilmer", "Ashley Judd"],
     turler: ["suç", "aksiyon", "dram"],
     temalar: ["soygun", "polis", "heyecanlı", "yalnızlık"],
+    afis: "/avp9LgmtnCiOj9l07SYA7U0yNkG.jpg",
     ozet: "Los Angeles'ta kusursuz soygunlar yapan bir ekiple onların peşini bırakmayan takıntılı bir dedektif, birbirine düşündüğünden çok benzediğini fark eder.",
   },
   {
@@ -63,6 +67,7 @@ const YAPIMLAR = [
     oyuncular: ["Gülse Birsel", "Gazanfer Özcan", "Ata Demirer", "Engin Günaydın"],
     turler: ["komedi"],
     temalar: ["İstanbul", "aile bağları", "iş hayatı", "absürt", "arkadaşlık"],
+    afis: "/p73Sua1a2AO6nwNpwhDrkKjBP8q.jpg",
     ozet: "Nişantaşı'nda yaşayan Sütçüoğlu ailesi ile kızları Aslı'nın çalıştığı moda dergisi arasında gidip gelen kahkahalı bir şehir hayatı.",
   },
   {
@@ -75,6 +80,7 @@ const YAPIMLAR = [
     oyuncular: ["Robert De Niro", "Ray Liotta", "Joe Pesci", "Lorraine Bracco"],
     turler: ["suç", "dram"],
     temalar: ["mafya", "gerçek hikâye", "ihanet", "arkadaşlık", "uyuşturucu"],
+    afis: "/oMPDt1rNLYEVRpigNLaiTnibVn8.jpg",
     ozet: "Çocukluğundan beri gangsterlere özenen Henry Hill mafyanın içine girer. Yıllar geçtikçe parlak hayatın bedeli ağırlaşır.",
   },
   {
@@ -89,6 +95,7 @@ const YAPIMLAR = [
     oyuncular: ["Benedict Cumberbatch", "Martin Freeman", "Una Stubbs", "Rupert Graves"],
     turler: ["suç", "gerilim", "dram"],
     temalar: ["dedektif", "cinayet", "gizem", "zekâ oyunu", "arkadaşlık", "kitap uyarlaması"],
+    afis: "/7WTsnHkbA0FaG6R9twfFde0I9hl.jpg",
     ozet: "Ünlü dedektif Sherlock Holmes ile Doktor Watson bu kez günümüz Londra'sında, telefon ve internet çağında en karışık vakaları çözer.",
   },
   {
@@ -101,6 +108,7 @@ const YAPIMLAR = [
     oyuncular: ["Al Pacino", "Chris O'Donnell", "James Rebhorn", "Gabrielle Anwar"],
     turler: ["dram"],
     temalar: ["dans", "yolculuk", "okul", "arkadaşlık", "duygusal", "düşündürücü"],
+    afis: "/jeBeQrUjuLREnFJtDLlNTw7dXnl.jpg",
     ozet: "Harçlığını çıkarmak isteyen bir lise öğrencisi, görme engelli ve huysuz bir emekli subaya hafta sonu boyunca eşlik eder. İkisi de bu New York gezisinden değişerek döner.",
   },
   {
@@ -113,6 +121,7 @@ const YAPIMLAR = [
     oyuncular: ["Kemal Sunal", "Münir Özkul", "Tarık Akan", "Halit Akçatepe"],
     turler: ["komedi", "aile"],
     temalar: ["okul", "öğretmen", "arkadaşlık", "Yeşilçam", "nostalji", "kitap uyarlaması"],
+    afis: "/n58QmaMaw7kN3sg2EEV9HMq0jkR.jpg",
     ozet: "Özel Çamlıca Lisesi'nin haylaz son sınıfı, yeni müdür yardımcısı Mahmut Hoca'ya karşı türlü oyunlar çevirir. Zamanla aralarında sıcak bir bağ oluşur.",
   },
   {
@@ -125,6 +134,7 @@ const YAPIMLAR = [
     oyuncular: ["Jean Reno", "Natalie Portman", "Gary Oldman", "Danny Aiello"],
     turler: ["suç", "aksiyon", "dram"],
     temalar: ["kiralık katil", "intikam", "yalnızlık", "duygusal", "heyecanlı"],
+    afis: "/5wc5a1z0POdwMfDVrjbeTEhfygV.jpg",
     ozet: "Ailesini kaybeden on iki yaşındaki Mathilda, yan dairede yaşayan içine kapanık tetikçi Léon'a sığınır. Bu beklenmedik dostluk ikisinin de hayatını değiştirir.",
   },
   {
@@ -139,6 +149,7 @@ const YAPIMLAR = [
     oyuncular: ["Millie Bobby Brown", "Finn Wolfhard", "Winona Ryder", "David Harbour"],
     turler: ["bilim kurgu", "korku", "macera"],
     temalar: ["canavar", "arkadaşlık", "küçük kasaba", "doğaüstü", "paralel evren", "nostalji"],
+    afis: "/hjVNQA2a12OxkpDEOQTBMbKVZ1K.jpg",
     ozet: "1980'lerde küçük bir kasabada bir çocuk kaybolur. Onu arayan arkadaşları, olağanüstü güçleri olan gizemli bir kızla karşılaşır.",
   },
   {
@@ -151,6 +162,7 @@ const YAPIMLAR = [
     oyuncular: ["Jodie Foster", "Anthony Hopkins", "Scott Glenn", "Ted Levine"],
     turler: ["gerilim", "suç", "korku"],
     temalar: ["seri katil", "polis", "zekâ oyunu", "güçlü kadın", "karanlık", "kitap uyarlaması"],
+    afis: "/4AoIoP6q006blFeb7vV9kKPD4En.jpg",
     ozet: "FBI öğrencisi Clarice Starling, kaçak bir seri katili bulabilmek için hapisteki zeki ve tehlikeli Dr. Hannibal Lecter'ın yardımına başvurur.",
   },
   {
@@ -166,6 +178,7 @@ const YAPIMLAR = [
     oyuncular: ["Ali Atay", "Serkan Keskin", "Cengiz Bozkurt", "Ahmet Mümtaz Taylan"],
     turler: ["komedi", "romantik", "fantastik"],
     temalar: ["absürt", "imkânsız aşk", "mahalle", "İstanbul", "arkadaşlık"],
+    afis: "/3jPLJJXbFabb29mOxZOK0xctcy6.jpg",
     ozet: "Aynı gün doğup beşik kertmesi yapılan Leyla'ya âşık olan Mecnun, rüyalarına giren Ak Sakallı Dede'nin de yardımıyla onun kalbini kazanmaya çalışır.",
   },
   {
@@ -178,6 +191,7 @@ const YAPIMLAR = [
     oyuncular: ["Tim Robbins", "Morgan Freeman", "Bob Gunton", "William Sadler"],
     turler: ["dram", "suç"],
     temalar: ["hapishane", "umut", "arkadaşlık", "kitap uyarlaması", "duygusal", "düşündürücü"],
+    afis: "/bAEV6D3M4tRVGBZca69BMYtxxFv.jpg",
     ozet: "İşlemediğini söylediği bir cinayet yüzünden ömür boyu hapse giren bankacı Andy, demir parmaklıklar ardında hem dost edinir hem de umudunu diri tutar.",
   },
   {
@@ -190,6 +204,7 @@ const YAPIMLAR = [
     oyuncular: ["Kemal Sunal", "Şener Şen", "Halit Akçatepe", "Adile Naşit"],
     turler: ["komedi"],
     temalar: ["Osmanlı", "Yeşilçam", "konak", "doğaüstü", "nostalji"],
+    afis: "/vGW4S5CBTiIdkFE0nX6wljMDLjo.jpg",
     ozet: "İzne çıkan bahriyeli Ramazan, konağın hanımı tarafından arkadaşı Şaban sanılıp içeri alınır. Gerçek Şaban da gelince işler karışır, bir de konağa gulyabani dadanır.",
   },
   {
@@ -201,6 +216,7 @@ const YAPIMLAR = [
     oyuncular: ["Tom Hanks", "Robin Wright", "Gary Sinise", "Sally Field"],
     turler: ["dram", "komedi", "romantik"],
     temalar: ["umut", "imkânsız aşk", "kitap uyarlaması", "iç ısıtan", "duygusal", "spor"],
+    afis: "/Cw4hIUIAmSYfK9QfaUW5igp9La.jpg",
     ozet: "Saf ve iyi yürekli Forrest, farkında bile olmadan Amerika'nın yakın tarihindeki büyük olayların içinden geçerken çocukluk aşkı Jenny'yi hiç unutmaz.",
   },
   {
@@ -215,6 +231,7 @@ const YAPIMLAR = [
     oyuncular: ["Jared Harris", "Stellan Skarsgård", "Emily Watson", "Jessie Buckley"],
     turler: ["dram", "tarihi", "gerilim"],
     temalar: ["felaket", "gerçek hikâye", "bilim", "siyaset", "karanlık"],
+    afis: "/vDwYRtmfBgM9zq4o0xbeUuVo3DL.jpg",
     ozet: "1986'daki Çernobil nükleer faciasının ardından bilim insanları, itfaiyeciler ve işçiler hem radyasyonla hem de gerçeği gizleyen yöneticilerle uğraşır.",
   },
   {
@@ -227,6 +244,7 @@ const YAPIMLAR = [
     oyuncular: ["Tom Hanks", "Matt Damon", "Tom Sizemore", "Edward Burns"],
     turler: ["savaş", "dram"],
     temalar: ["İkinci Dünya Savaşı", "askerlik", "kardeşlik", "duygusal", "heyecanlı"],
+    afis: "/b9QqS5Hz1CqT16ZxwxJqwzCfIgr.jpg",
     ozet: "Normandiya çıkarmasının ardından bir grup asker, üç ağabeyini savaşta kaybeden er Ryan'ı bulup evine göndermek için düşman hatlarının gerisine gider.",
   },
   {
@@ -239,6 +257,7 @@ const YAPIMLAR = [
     oyuncular: ["Kemal Sunal", "Şener Şen", "Adile Naşit", "Müjde Ar"],
     turler: ["komedi"],
     temalar: ["Osmanlı", "Yeşilçam", "rekabet", "nostalji", "absürt"],
+    afis: "/aE8cMuRNYltzzW36N2hC3zyZQm2.jpg",
     ozet: "Mısır'da Yeşil Vadi'yi paylaşamayan iki aileden biri, üstünlük kurmak için uşakları Şaban'ı ünlü Tosun Paşa diye tanıtır.",
   },
   {
@@ -250,6 +269,7 @@ const YAPIMLAR = [
     oyuncular: ["George MacKay", "Dean-Charles Chapman", "Mark Strong", "Colin Firth"],
     turler: ["savaş", "dram"],
     temalar: ["Birinci Dünya Savaşı", "askerlik", "arkadaşlık", "heyecanlı"],
+    afis: "/cTzIxbvk3zcvN2X4PLaEdnRkPvh.jpg",
     ozet: "İki genç İngiliz askeri, yüzlerce kişiyi tuzaktan kurtaracak bir mesajı ulaştırmak için zamana karşı düşman topraklarını geçmek zorundadır.",
   },
   {
@@ -265,6 +285,7 @@ const YAPIMLAR = [
     oyuncular: ["Erdal Beşikçioğlu", "Fatih Artman", "İnanç Konukçu", "Berkan Şal"],
     turler: ["suç", "dram"],
     temalar: ["polis", "cinayet", "Ankara", "karanlık", "kitap uyarlaması", "kara mizah"],
+    afis: "/aRqNQ5v2tvZ9ZRAXpYik0JamHkm.jpg",
     ozet: "Ankara'da görev yapan sert mizaçlı cinayet amiri Behzat ve ekibi, bir yandan zor dosyaları çözerken bir yandan kendi yaralarıyla uğraşır.",
   },
   {
@@ -280,6 +301,7 @@ const YAPIMLAR = [
     oyuncular: ["Damian Lewis", "Ron Livingston", "Donnie Wahlberg", "Matthew Settle"],
     turler: ["savaş", "dram", "tarihi"],
     temalar: ["İkinci Dünya Savaşı", "askerlik", "arkadaşlık", "gerçek hikâye", "kitap uyarlaması"],
+    afis: "/pGzV187ogXzgJrvPRy2YPi29ofH.jpg",
     ozet: "Amerikan ordusunun Easy Bölüğü'nün eğitim kampından Normandiya'ya ve savaşın son günlerine uzanan gerçek yolculuğu.",
   },
   {
@@ -292,6 +314,7 @@ const YAPIMLAR = [
     oyuncular: ["Adrien Brody", "Thomas Kretschmann", "Frank Finlay", "Emilia Fox"],
     turler: ["dram", "savaş", "tarihi"],
     temalar: ["İkinci Dünya Savaşı", "müzik", "gerçek hikâye", "biyografi", "hayatta kalma", "duygusal"],
+    afis: "/8gdOy6vd1lK2KyakZroETXyB4re.jpg",
     ozet: "Yahudi piyanist Władysław Szpilman, işgal altındaki Varşova'da ailesinden ayrı düşer. Yıkılan şehirde tek başına saklanarak hayatta kalmaya çalışır.",
   },
   {
@@ -304,6 +327,7 @@ const YAPIMLAR = [
     oyuncular: ["Russell Crowe", "Joaquin Phoenix", "Connie Nielsen", "Oliver Reed"],
     turler: ["aksiyon", "tarihi", "dram"],
     temalar: ["Antik Roma", "intikam", "ihanet", "kraliyet", "heyecanlı"],
+    afis: "/aDb548BOkFfI4nFm0kx8A3Ezh7H.jpg",
     ozet: "İhanete uğrayıp her şeyini yitiren Romalı komutan Maximus, köle olarak girdiği arenada halkın kahramanı olur ve imparatorla hesaplaşacağı günü bekler.",
   },
   {
@@ -316,6 +340,7 @@ const YAPIMLAR = [
     oyuncular: ["Adile Naşit", "Münir Özkul", "Şener Şen", "Ayşen Gruda"],
     turler: ["komedi", "aile", "dram"],
     temalar: ["aile bağları", "evlilik", "Yeşilçam", "kardeşlik", "nostalji", "iç ısıtan"],
+    afis: "/vNSJTFNaDj8L0r1iPkfSXxEy2yI.jpg",
     ozet: "Turşunun limonla mı sirkeyle mi kurulacağı yüzünden ayrılan çiftin çocukları yıllar sonra birbirini bulur ve ailelerini barıştırmaya karar verir.",
   },
   {
@@ -330,6 +355,7 @@ const YAPIMLAR = [
     oyuncular: ["Jennifer Aniston", "Courteney Cox", "Matthew Perry", "Lisa Kudrow"],
     turler: ["komedi", "romantik"],
     temalar: ["arkadaşlık", "iç ısıtan", "iş hayatı"],
+    afis: "/2koX1xLkpTQM4IZebYvKysFW1Nh.jpg",
     ozet: "New York'ta yaşayan altı arkadaş işlerini, aşklarını ve dertlerini aynı kafenin turuncu koltuğunda birbirine anlatır.",
   },
   {
@@ -342,6 +368,7 @@ const YAPIMLAR = [
     oyuncular: ["Roberto Benigni", "Nicoletta Braschi", "Giorgio Cantarini", "Horst Buchholz"],
     turler: ["dram", "komedi", "savaş"],
     temalar: ["İkinci Dünya Savaşı", "baba ve çocuk", "umut", "duygusal", "iç ısıtan"],
+    afis: "/bPliFlnRsZmH9Mr7F2CDqRsh50H.jpg",
     ozet: "Toplama kampına götürülen Guido, küçük oğlunu korkudan korumak için yaşanan her şeyi büyük bir oyunmuş gibi anlatır.",
   },
   {
@@ -357,6 +384,7 @@ const YAPIMLAR = [
     oyuncular: ["Kenan İmirzalıoğlu", "Cansu Dere", "Yiğit Özşener", "Tuncel Kurtiz"],
     turler: ["dram", "suç", "romantik"],
     temalar: ["intikam", "ihanet", "mafya", "imkânsız aşk", "zekâ oyunu"],
+    afis: "/pHSjh4MINU2JnK7qQvjogQaX3wr.jpg",
     ozet: "En yakınlarının ihanetiyle hapse giren Ömer, yıllar sonra yeni bir yüz ve yeni bir adla dönüp onlardan hesap sormaya hazırlanır.",
   },
   {
@@ -369,6 +397,7 @@ const YAPIMLAR = [
     oyuncular: ["Christian Bale", "Heath Ledger", "Aaron Eckhart", "Gary Oldman"],
     turler: ["aksiyon", "suç", "gerilim"],
     temalar: ["süper kahraman", "çizgi roman", "karanlık", "heyecanlı", "düşündürücü", "Batman"],
+    afis: "/7IPCEr7ifdH5CtU97QG7XgAAtOp.jpg",
     ozet: "Batman, Gotham'ı suçtan temizlemek üzereyken şehre kaos getirmek isteyen Joker ortaya çıkar ve kahramanı en zor seçimleriyle yüzleştirir.",
   },
   {
@@ -383,6 +412,7 @@ const YAPIMLAR = [
     oyuncular: ["Steve Carell", "Rainn Wilson", "John Krasinski", "Jenna Fischer"],
     turler: ["komedi"],
     temalar: ["iş hayatı", "absürt", "kara mizah", "arkadaşlık"],
+    afis: "/4Sip027pKdNJctuFLFAeUbGNKvN.jpg",
     ozet: "Bir kâğıt şirketinin sıkıcı şubesi, kendini harika bir patron sanan Michael Scott ve birbirinden tuhaf çalışanları sayesinde hiç sıkıcı olmaz.",
   },
   {
@@ -395,6 +425,7 @@ const YAPIMLAR = [
     oyuncular: ["Türkan Şoray", "Kadir İnanır", "Ahmet Mekin", "Elif İnci"],
     turler: ["romantik", "dram"],
     temalar: ["imkânsız aşk", "kitap uyarlaması", "Yeşilçam", "duygusal", "köy hayatı", "anne ve çocuk"],
+    afis: "/c6lJj1RUKFiKz62DZ7UpxUaUh2Y.jpg",
     ozet: "Kamyon şoförü İlyas'a âşık olup evden kaçan Asya, hayatın zorlukları karşısında sevginin ne demek olduğunu yeniden düşünmek zorunda kalır.",
   },
   {
@@ -407,6 +438,7 @@ const YAPIMLAR = [
     oyuncular: ["Leonardo DiCaprio", "Joseph Gordon-Levitt", "Elliot Page", "Tom Hardy"],
     turler: ["bilim kurgu", "aksiyon", "gerilim"],
     temalar: ["rüya", "soygun", "zekâ oyunu", "ters köşe", "düşündürücü", "heyecanlı"],
+    afis: "/xn0Kcg4e6p0mLxVS3nAWhNmW2Ni.jpg",
     ozet: "İnsanların rüyalarına girip sır çalan Dom Cobb'a bu kez tersi istenir: Bir zihne, sahibinin kendi fikri sanacağı bir düşünce yerleştirmek.",
   },
   {
@@ -419,6 +451,7 @@ const YAPIMLAR = [
     oyuncular: ["Matthew McConaughey", "Anne Hathaway", "Jessica Chastain", "Michael Caine"],
     turler: ["bilim kurgu", "dram", "macera"],
     temalar: ["uzay", "baba ve çocuk", "duygusal", "bilim", "hayatta kalma", "düşündürücü"],
+    afis: "/xbiycuc84TrieEWwkkuH2hoEa9S.jpg",
     ozet: "Dünya yaşanmaz hale gelirken eski pilot Cooper, insanlığa yeni bir yuva bulmak için çocuklarını geride bırakıp uzayın bilinmeyen köşesine doğru yola çıkar.",
   },
   {
@@ -433,6 +466,7 @@ const YAPIMLAR = [
     oyuncular: ["Andy Samberg", "Andre Braugher", "Terry Crews", "Melissa Fumero"],
     turler: ["komedi", "suç"],
     temalar: ["polis", "dedektif", "takım ruhu", "iş hayatı", "iç ısıtan"],
+    afis: "/mpjlDzVjp7oyHUe2LaF9ltKe6f1.jpg",
     ozet: "Çocuk ruhlu ama başarılı dedektif Jake Peralta ve karakoldaki ekibi, ciddi mi ciddi yeni amirleri Holt'un gelişiyle toparlanmaya çalışır.",
   },
   {
@@ -445,6 +479,7 @@ const YAPIMLAR = [
     oyuncular: ["Keanu Reeves", "Laurence Fishburne", "Carrie-Anne Moss", "Hugo Weaving"],
     turler: ["bilim kurgu", "aksiyon"],
     temalar: ["yapay zekâ", "bilgisayar", "distopya", "robot", "düşündürücü", "heyecanlı"],
+    afis: "/dXNAPwY7VrqMAo51EKhhCJfaGb5.jpg",
     ozet: "Geceleri bilgisayar korsanlığı yapan Neo, yaşadığı dünyanın aslında bir yanılsama olduğunu öğrenir ve makinelere karşı direnenlere katılır.",
   },
   {
@@ -457,6 +492,7 @@ const YAPIMLAR = [
     oyuncular: ["Kemal Sunal", "Şener Şen", "Ayşen Gruda", "İhsan Yüce"],
     turler: ["komedi", "romantik"],
     temalar: ["iş hayatı", "geçim derdi", "mahalle", "Yeşilçam", "nostalji"],
+    afis: "/fjmT1EEBBkUSZ9CwZ13UCVzPKdL.jpg",
     ozet: "Sokakları süpüren çöpçü Apti, zabıta amiriyle aynı kıza gönül verir. Küçük adamın gururu ve kurnazlığı mahalleyi birbirine katar.",
   },
   {
@@ -472,6 +508,7 @@ const YAPIMLAR = [
     oyuncular: ["Necati Şaşmaz", "Selçuk Yöntem", "Oktay Kaynarca", "Özgü Namal"],
     turler: ["aksiyon", "suç", "dram"],
     temalar: ["mafya", "casusluk", "siyaset", "ihanet", "karanlık"],
+    afis: "/yX6JEIijuH6KNCgO8I2yLKu2Psb.jpg",
     ozet: "Ölmüş gösterilip yüzü değiştirilen bir istihbaratçı, Polat Alemdar adıyla mafyanın içine sızar ve en tepedeki ismi bulmaya çalışır.",
   },
   {
@@ -484,6 +521,7 @@ const YAPIMLAR = [
     oyuncular: ["Matt Damon", "Jessica Chastain", "Jeff Daniels", "Kristen Wiig"],
     turler: ["bilim kurgu", "macera", "dram"],
     temalar: ["uzay", "hayatta kalma", "bilim", "yalnızlık", "umut", "kitap uyarlaması"],
+    afis: "/dET1KGozUz3FW7ZO60ybCV8MsTh.jpg",
     ozet: "Öldüğü sanılarak Mars'ta bırakılan astronot Mark Watney, bilgisini ve mizahını kullanıp yardım gelene kadar dayanmanın yolunu arar.",
   },
   {
@@ -498,6 +536,7 @@ const YAPIMLAR = [
     oyuncular: ["Jim Parsons", "Johnny Galecki", "Kaley Cuoco", "Simon Helberg"],
     turler: ["komedi", "romantik"],
     temalar: ["bilim", "arkadaşlık", "çizgi roman", "iç ısıtan"],
+    afis: "/euKFiO5M125rpngFRBbSW83beeI.jpg",
     ozet: "Dahi fizikçiler Sheldon ile Leonard'ın bilim ve çizgi romanla dolu düzeni, karşı daireye oyuncu olmak isteyen Penny taşınınca değişir.",
   },
   {
@@ -510,6 +549,7 @@ const YAPIMLAR = [
     oyuncular: ["Keir Dullea", "Gary Lockwood", "William Sylvester", "Douglas Rain"],
     turler: ["bilim kurgu", "macera"],
     temalar: ["uzay", "yapay zekâ", "gizem", "sakin", "düşündürücü"],
+    afis: "/9dQnDc1tPrfLjqlBU4H5ai1ysHa.jpg",
     ozet: "Ay'da bulunan gizemli bir cismin izini süren mürettebat Jüpiter'e doğru yola çıkar. Geminin kusursuz sanılan bilgisayarı HAL 9000 ise tuhaf davranmaya başlar.",
   },
   {
@@ -522,6 +562,7 @@ const YAPIMLAR = [
     oyuncular: ["Sigourney Weaver", "Tom Skerritt", "John Hurt", "Ian Holm"],
     turler: ["korku", "bilim kurgu"],
     temalar: ["uzay", "uzaylı", "canavar", "hayatta kalma", "güçlü kadın", "karanlık"],
+    afis: "/dH1emjWR6ZsYsnsetlFU65KaCnb.jpg",
     ozet: "Bir kargo gemisinin mürettebatı, ıssız bir gökcisminden gelen sinyali araştırırken gemiye ölümcül bir yaratığın girmesine yol açar.",
   },
   {
@@ -534,6 +575,7 @@ const YAPIMLAR = [
     oyuncular: ["Şener Şen", "Uğur Yücel", "Yeşim Salkım", "Kamran Usluer"],
     turler: ["suç", "dram"],
     temalar: ["intikam", "imkânsız aşk", "İstanbul", "arkadaşlık", "ihanet", "duygusal"],
+    afis: "/8M2DKRBI9O79dSXGGbshugpQgor.jpg",
     ozet: "Otuz beş yıl sonra hapisten çıkan Baran, kendisini ele vereni ve sevdiği kadını bulmak için İstanbul'a gelir. Yolu genç ve gözü kara Cumali ile kesişir.",
   },
   {
@@ -546,6 +588,7 @@ const YAPIMLAR = [
     oyuncular: ["Henry Thomas", "Drew Barrymore", "Dee Wallace", "Peter Coyote"],
     turler: ["aile", "bilim kurgu", "macera"],
     temalar: ["uzaylı", "arkadaşlık", "çocukluk", "iç ısıtan", "duygusal"],
+    afis: "/zC6tKwa9O3lTFtngCBHqGOkxWk.jpg",
     ozet: "Yalnız bir çocuk olan Elliott, Dünya'da unutulan sevimli bir uzaylıyı evinde saklar ve onu yuvasına döndürmek için kardeşleriyle iş birliği yapar.",
   },
   {
@@ -560,6 +603,7 @@ const YAPIMLAR = [
     oyuncular: ["Ed O'Neill", "Sofía Vergara", "Ty Burrell", "Julie Bowen"],
     turler: ["komedi", "aile"],
     temalar: ["aile bağları", "evlilik", "iç ısıtan", "çocukluk"],
+    afis: "/klL4yhwiU8aF4AuF5dCfJA9sRnS.jpg",
     ozet: "Birbirine hiç benzemeyen üç evden oluşan kalabalık bir ailenin günlük karmaşası, belgesel çekiliyormuş gibi anlatılır.",
   },
   {
@@ -575,6 +619,7 @@ const YAPIMLAR = [
     oyuncular: ["Halit Ergenç", "Meryem Uzerli", "Nebahat Çehre", "Okan Yalabık"],
     turler: ["tarihi", "dram", "romantik"],
     temalar: ["Osmanlı", "kraliyet", "ihanet", "siyaset"],
+    afis: "/kryRPZTkCxtIc1bGMjIQgblnPe0.jpg",
     ozet: "Kanuni Sultan Süleyman'ın tahta çıkışıyla başlayan dönemde saraya getirilen Hürrem'in yükselişi ve sarayda dönen iktidar mücadelesi.",
   },
   {
@@ -587,6 +632,7 @@ const YAPIMLAR = [
     oyuncular: ["Michael J. Fox", "Christopher Lloyd", "Lea Thompson", "Crispin Glover"],
     turler: ["bilim kurgu", "komedi", "macera"],
     temalar: ["zaman yolculuğu", "aile bağları", "nostalji", "okul", "heyecanlı"],
+    afis: "/s6pfkJuTFZe7BCfJ5vOCECNmQbW.jpg",
     ozet: "Liseli Marty, çılgın bir bilim insanının arabadan yaptığı zaman makinesiyle 1955'e gider. Eve dönebilmek için önce anne babasının tanışmasını sağlaması gerekir.",
   },
   {
@@ -599,6 +645,7 @@ const YAPIMLAR = [
     oyuncular: ["Cem Yılmaz", "Mazhar Alanson", "Ceyda Düvenci", "Selim Naşit"],
     turler: ["komedi", "dram"],
     temalar: ["kardeşlik", "yolculuk", "baba ve çocuk", "mafya", "iç ısıtan"],
+    afis: "/nUON7yeYx6SGcziMBEXDRxHlsUl.jpg",
     ozet: "Bar açma hayali kuran sorumsuz Altan, yıllardır görüşmediği düzenli ağabeyi Nuri'yi başına aldığı büyük belaya da ortak eder.",
   },
   {
@@ -611,6 +658,7 @@ const YAPIMLAR = [
     oyuncular: ["Domhnall Gleeson", "Rachel McAdams", "Bill Nighy", "Margot Robbie"],
     turler: ["romantik", "komedi", "dram"],
     temalar: ["zaman yolculuğu", "baba ve çocuk", "iç ısıtan", "duygusal"],
+    afis: "/l6rn8sMGG71tPnQr6Tq9GshLUi.jpg",
     ozet: "Tim, ailesindeki erkeklerin geçmişe dönebildiğini öğrenir. Bu yeteneği önce aşkı bulmak için kullanır, sonra sıradan günlerin değerini anlar.",
   },
   {
@@ -625,6 +673,7 @@ const YAPIMLAR = [
     oyuncular: ["Kristen Bell", "Ted Danson", "William Jackson Harper", "Jameela Jamil"],
     turler: ["komedi", "fantastik"],
     temalar: ["düşündürücü", "ters köşe", "arkadaşlık", "absürt"],
+    afis: "/qIhsuhoIYR5yTnDta0IL4senbeN.jpg",
     ozet: 'Öldükten sonra yanlışlıkla "İyi Yer"e gönderildiğini anlayan Eleanor, yakalanmamak için iyi bir insan olmayı öğrenmeye çalışır.',
   },
   {
@@ -637,6 +686,7 @@ const YAPIMLAR = [
     oyuncular: ["Arnold Schwarzenegger", "Linda Hamilton", "Edward Furlong", "Robert Patrick"],
     turler: ["bilim kurgu", "aksiyon"],
     temalar: ["robot", "yapay zekâ", "zaman yolculuğu", "anne ve çocuk", "heyecanlı", "güçlü kadın"],
+    afis: "/2e2oJJKdNrxg8k74ty3fB90xLfl.jpg",
     ozet: "Gelecekten gelen iki makineden biri küçük John Connor'ı yok etmek, diğeri korumak ister. İnsanlığın kaderi bu kovalamacaya bağlıdır.",
   },
   {
@@ -648,6 +698,7 @@ const YAPIMLAR = [
     oyuncular: ["Sam Neill", "Laura Dern", "Jeff Goldblum", "Richard Attenborough"],
     turler: ["macera", "bilim kurgu"],
     temalar: ["dinozor", "ıssız ada", "bilim", "hayatta kalma", "kitap uyarlaması", "heyecanlı"],
+    afis: "/oU7Oq2kFAAlGqbU4VoAE36g4hoI.jpg",
     ozet: "Bir iş insanı, genetik bilimiyle yeniden canlandırılan dinozorlarla dolu bir park kurar. Açılıştan önceki gezide elektrikler kesilince işler çığrından çıkar.",
   },
   {
@@ -663,6 +714,7 @@ const YAPIMLAR = [
     oyuncular: ["Engin Altan Düzyatan", "Esra Bilgiç", "Hülya Darcan", "Serdar Gökhan"],
     turler: ["tarihi", "aksiyon", "macera"],
     temalar: ["Orta Çağ", "kardeşlik", "ihanet", "yolculuk", "heyecanlı"],
+    afis: "/a6GZGeyWwwtfxeUqPKIYkRMOAUP.jpg",
     ozet: "On üçüncü yüzyılda Kayı obasına yurt arayan Ertuğrul Bey, bir yandan Tapınakçılarla ve Moğollarla, bir yandan içerideki hainlerle mücadele eder.",
   },
   {
@@ -675,6 +727,7 @@ const YAPIMLAR = [
     oyuncular: ["Yılmaz Erdoğan", "Demet Akbağ", "Altan Erkekli", "Cem Yılmaz"],
     turler: ["komedi", "dram"],
     temalar: ["televizyon", "küçük kasaba", "nostalji", "duygusal", "iç ısıtan"],
+    afis: "/ipHbJ54NuA8tobUDrEV6odOrYhK.jpg",
     ozet: "1974'te doğudaki küçük bir kasabaya ilk televizyon gelir. Belediye başkanı ile kasabanın Deli Emin'i yayını çektirebilmek için seferber olur.",
   },
   {
@@ -689,6 +742,7 @@ const YAPIMLAR = [
     oyuncular: ["Louis Hofmann", "Oliver Masucci", "Lisa Vicari", "Maja Schöne"],
     turler: ["bilim kurgu", "gerilim", "dram"],
     temalar: ["zaman yolculuğu", "gizem", "küçük kasaba", "ters köşe", "karanlık", "aile bağları"],
+    afis: "/iZjXCicy63skS2hov8ZcemRvGj0.jpg",
     ozet: "Almanya'nın küçük bir kasabasında kaybolan çocuklar, dört ailenin nesiller boyu sakladığı sırları ve zamanla ilgili bir düğümü ortaya çıkarır.",
   },
   {
@@ -700,6 +754,7 @@ const YAPIMLAR = [
     oyuncular: ["Jim Carrey", "Laura Linney", "Ed Harris", "Noah Emmerich"],
     turler: ["dram", "komedi"],
     temalar: ["distopya", "televizyon", "düşündürücü", "umut", "küçük kasaba"],
+    afis: "/vuza0WqY239yBXOadKlGwJsZJFE.jpg",
     ozet: "Truman sakin bir kasabada sıradan bir hayat sürdüğünü sanır. Oysa doğduğu günden beri bütün dünyanın izlediği bir televizyon programının içindedir.",
   },
   {
@@ -712,6 +767,7 @@ const YAPIMLAR = [
     oyuncular: ["Jim Carrey", "Kate Winslet", "Kirsten Dunst", "Mark Ruffalo"],
     turler: ["romantik", "dram", "bilim kurgu"],
     temalar: ["hafıza", "imkânsız aşk", "duygusal", "düşündürücü"],
+    afis: "/zZl2T3yj80dwaWBeOWZQoFOJwGe.jpg",
     ozet: "Ayrıldığı sevgilisinin kendisini hafızasından sildirdiğini öğrenen Joel, aynı işlemi yaptırmaya karar verir. Anılar silindikçe fikri değişir.",
   },
   {
@@ -726,6 +782,7 @@ const YAPIMLAR = [
     oyuncular: ["Matthew Fox", "Evangeline Lilly", "Terry O'Quinn", "Josh Holloway"],
     turler: ["macera", "dram", "bilim kurgu"],
     temalar: ["ıssız ada", "hayatta kalma", "gizem", "felaket", "ters köşe"],
+    afis: "/og6S0aTZU6YUJAbqxeKjCa3kY1E.jpg",
     ozet: "Uçakları ıssız bir adaya düşen yolcular hayatta kalmaya çalışırken hem adanın hem de birbirlerinin sırlarıyla karşılaşır.",
   },
   {
@@ -738,6 +795,7 @@ const YAPIMLAR = [
     oyuncular: ["Bill Murray", "Andie MacDowell", "Chris Elliott", "Stephen Tobolowsky"],
     turler: ["komedi", "romantik", "fantastik"],
     temalar: ["zaman döngüsü", "küçük kasaba", "iç ısıtan", "düşündürücü"],
+    afis: "/88NSZjWGBYoEsPpaxnM5SKthhuh.jpg",
     ozet: "Kendini beğenmiş hava durumu sunucusu Phil, küçük bir kasabada aynı günü tekrar tekrar yaşamaya başlar ve bu döngüden çıkmanın yolunu arar.",
   },
   {
@@ -750,6 +808,7 @@ const YAPIMLAR = [
     oyuncular: ["Cem Yılmaz", "Özge Özberk", "Ozan Güven", "Şafak Sezer"],
     turler: ["komedi", "bilim kurgu"],
     temalar: ["uzay", "uzaylı", "robot", "kaçış", "absürt"],
+    afis: "/bxHULJqeW1GlPWr7uvRoWQWsDIe.jpg",
     ozet: "Halı satan ve uçan daire fotoğraflarıyla insanları kandıran Arif, bu kez gerçekten uzaylılar tarafından GORA gezegenine kaçırılır.",
   },
   {
@@ -762,6 +821,7 @@ const YAPIMLAR = [
     oyuncular: ["Elijah Wood", "Ian McKellen", "Viggo Mortensen", "Sean Astin"],
     turler: ["fantastik", "macera"],
     temalar: ["büyü", "yolculuk", "arkadaşlık", "kitap uyarlaması", "canavar", "heyecanlı"],
+    afis: "/37kdeAEyw8YlVLaAhYazBRAni9S.jpg",
     ozet: "Hobbit Frodo'ya kalan yüzük bütün Orta Dünya'yı tehlikeye atar. Onu yok etmek için farklı halklardan dokuz yoldaş uzun bir yolculuğa çıkar.",
   },
   {
@@ -777,6 +837,7 @@ const YAPIMLAR = [
     oyuncular: ["Halil Ergün", "Güven Hokna", "Bennu Yıldırımlar", "Deniz Çakır"],
     turler: ["dram", "aile"],
     temalar: ["aile bağları", "kitap uyarlaması", "İstanbul", "evlilik", "geçim derdi", "duygusal"],
+    afis: "/8Ij8XDtLpwBKQJC0BA0aTYxlJND.jpg",
     ozet: "Emekli Ali Rıza Bey, taşradan İstanbul'a taşınan ailesini bir arada tutmaya çalışır ama büyük şehir çocuklarını birer birer ondan uzaklaştırır.",
   },
   {
@@ -792,6 +853,7 @@ const YAPIMLAR = [
     oyuncular: ["David Duchovny", "Gillian Anderson", "Mitch Pileggi", "Robert Patrick"],
     turler: ["bilim kurgu", "gerilim"],
     temalar: ["uzaylı", "polis", "gizem", "doğaüstü", "nostalji"],
+    afis: "/rcBx0p8h51LHceyhquYMxbspJQu.jpg",
     ozet: "FBI ajanlarından inanmaya hazır Mulder ile her şeye bilimle yaklaşan Scully, kimsenin açıklayamadığı dosyaları araştırır.",
   },
   {
@@ -804,6 +866,7 @@ const YAPIMLAR = [
     oyuncular: ["Daniel Radcliffe", "Rupert Grint", "Emma Watson", "Alan Rickman"],
     turler: ["fantastik", "macera", "aile"],
     temalar: ["büyü", "okul", "arkadaşlık", "çocukluk", "gizem", "kitap uyarlaması"],
+    afis: "/3mDokw9KewPQMpY1pB912Y9SVYB.jpg",
     ozet: "On bir yaşına giren Harry, büyücü olduğunu öğrenip Hogwarts'a başlar. Yeni arkadaşlarıyla okulda saklanan bir sırrın peşine düşer.",
   },
   {
@@ -816,6 +879,7 @@ const YAPIMLAR = [
     oyuncular: ["Cem Yılmaz", "Ozan Güven", "Özge Özberk", "Zafer Algöz"],
     turler: ["komedi", "bilim kurgu", "macera"],
     temalar: ["zaman yolculuğu", "taş devri", "futbol", "absürt"],
+    afis: "/5v3xYyHyJJKIyraRyR64szqCTkO.jpg",
     ozet: "Komutan Logar'ın oyunuyla taş devrine gönderilen Arif, kendi zamanına dönebilmek için ilkel kabileleri geliştirmeye girişir.",
   },
   {
@@ -828,6 +892,7 @@ const YAPIMLAR = [
     oyuncular: ["Johnny Depp", "Geoffrey Rush", "Orlando Bloom", "Keira Knightley"],
     turler: ["macera", "fantastik", "aksiyon"],
     temalar: ["korsan", "deniz", "hazine", "doğaüstü", "heyecanlı"],
+    afis: "/hGIDdwPMM8tusFMiobZiJ942O4c.jpg",
     ozet: "Kaptan Jack Sparrow ile genç demirci Will, valinin kızını kaçıran lanetli korsanların peşinden denize açılır.",
   },
   {
@@ -840,6 +905,7 @@ const YAPIMLAR = [
     oyuncular: ["Harrison Ford", "Karen Allen", "Paul Freeman", "John Rhys-Davies"],
     turler: ["macera", "aksiyon"],
     temalar: ["hazine", "arkeoloji", "yolculuk", "doğaüstü", "heyecanlı"],
+    afis: "/o79udSXjgwW1KBZSv9sGYGKf9Aa.jpg",
     ozet: "Arkeolog Indiana Jones, büyük güç taşıdığına inanılan kutsal sandığı Nazilerden önce bulmak için Nepal'den Mısır'a uzanan bir maceraya atılır.",
   },
   {
@@ -855,6 +921,7 @@ const YAPIMLAR = [
     oyuncular: ["Hugh Laurie", "Robert Sean Leonard", "Lisa Edelstein", "Omar Epps"],
     turler: ["dram"],
     temalar: ["hastane", "gizem", "zekâ oyunu", "kara mizah"],
+    afis: "/3Cz7ySOQJmqiuTdrc6CY0r65yDI.jpg",
     ozet: "Hastalarına da ekibine de iğneli konuşan dahi doktor Gregory House, başka kimsenin çözemediği hastalıkları bir dedektif gibi araştırır.",
   },
   {
@@ -870,6 +937,7 @@ const YAPIMLAR = [
     oyuncular: ["Birkan Sokullu", "Farah Zeynep Abdullah", "Ezgi Mola", "Merve Dizdar"],
     turler: ["dram", "romantik"],
     temalar: ["hastalık", "kardeşlik", "kitap uyarlaması", "geçmişin yükü", "duygusal"],
+    afis: "/ulpQYbUI5VukApdMfziyQqvmQN4.jpg",
     ozet: "Temizlik takıntısı olan kız kardeşleriyle yaşayan Han, neşeli görünen İnci'ye âşık olunca apartmandaki herkes saklı yaralarıyla yüzleşir.",
   },
   {
@@ -882,6 +950,7 @@ const YAPIMLAR = [
     oyuncular: ["Tom Cruise", "Henry Cavill", "Rebecca Ferguson", "Simon Pegg"],
     turler: ["aksiyon", "macera", "gerilim"],
     temalar: ["casusluk", "takım ruhu", "heyecanlı", "havacılık"],
+    afis: "/xFYK4V2albAweOZ1LFBREJ5vslB.jpg",
     ozet: "Ajan Ethan Hunt ve ekibi, yanlış giden bir görevin ardından çalınan nükleer maddeyi kötü niyetli kişilerden önce bulmak zorundadır.",
   },
   {
@@ -894,6 +963,7 @@ const YAPIMLAR = [
     oyuncular: ["Çetin Tekindor", "Fikret Kuşkan", "Hümeyra", "Ege Tanman"],
     turler: ["dram", "aile"],
     temalar: ["baba ve çocuk", "köy hayatı", "siyaset", "duygusal", "hastalık"],
+    afis: "/hPRCaz9PEjUZOknzCdyWGaGUN3.jpg",
     ozet: "Babasıyla yıllar önce kavga edip evden ayrılan Sadık, küçük oğlu Deniz'i alıp Ege'deki çiftliğe geri döner.",
   },
   {
@@ -907,6 +977,7 @@ const YAPIMLAR = [
     kadro: "Seslendirenler",
     turler: ["animasyon", "aksiyon", "macera"],
     temalar: ["süper kahraman", "çizgi roman", "paralel evren", "büyüme", "takım ruhu", "Marvel", "Örümcek Adam"],
+    afis: "/ii2MsmBmTL5kQuvBRCtKokUAF8v.jpg",
     ozet: "Brooklynli Miles Morales örümcek güçlerini yeni kazanmışken başka evrenlerden gelen örümcek kahramanlarla tanışır ve kendi yolunu bulmaya çalışır.",
   },
   {
@@ -921,6 +992,7 @@ const YAPIMLAR = [
     oyuncular: ["Anya Taylor-Joy", "Bill Camp", "Marielle Heller", "Harry Melling"],
     turler: ["dram"],
     temalar: ["satranç", "güçlü kadın", "büyüme", "yalnızlık", "kitap uyarlaması", "rekabet"],
+    afis: "/zU0htwkhNvBQdVSIKB9s6hgVeFK.jpg",
     ozet: "Yetimhanede satranç öğrenen Beth Harmon, bir yandan bağımlılığıyla boğuşurken dünyanın en iyi oyuncularının karşısına çıkar.",
   },
   {
@@ -933,6 +1005,7 @@ const YAPIMLAR = [
     oyuncular: ["Emily Blunt", "John Krasinski", "Millicent Simmonds", "Noah Jupe"],
     turler: ["korku", "gerilim", "bilim kurgu"],
     temalar: ["canavar", "uzaylı", "hayatta kalma", "aile bağları", "kıyamet sonrası"],
+    afis: "/apGuHOq9c4lhP2Kh9i20aKtJwpQ.jpg",
     ozet: "Sese gelen yaratıkların dünyayı ele geçirdiği günlerde bir aile, çocuklarını koruyabilmek için tamamen sessiz yaşamak zorundadır.",
   },
   {
@@ -945,6 +1018,7 @@ const YAPIMLAR = [
     oyuncular: ["Yılmaz Erdoğan", "Tolga Çevik", "Demet Akbağ", "Özgü Namal"],
     turler: ["komedi", "suç"],
     temalar: ["dolandırıcılık", "İstanbul", "mafya", "araba", "absürt"],
+    afis: "/9hydImnaVkVv6PinLMzozFiPP1h.jpg",
     ozet: "Araba hırsızlarının başı Asım Noyan, başarısız komedyen Samet'i yanına alınca İstanbul'daki düzenli işleri hızla karışır.",
   },
   {
@@ -957,6 +1031,7 @@ const YAPIMLAR = [
     oyuncular: ["Bruce Willis", "Haley Joel Osment", "Toni Collette", "Olivia Williams"],
     turler: ["gerilim", "dram", "korku"],
     temalar: ["doğaüstü", "ters köşe", "çocukluk", "anne ve çocuk", "gizem"],
+    afis: "/bnbKY0F0LgQlsXMKk1v2IqnUbM8.jpg",
     ozet: "Çocuk psikoloğu Malcolm, kimseye anlatamadığı bir korkuyla yaşayan küçük Cole'a yardım etmeye çalışır. Çocuğun sırrı ölülerle ilgilidir.",
   },
   {
@@ -971,6 +1046,7 @@ const YAPIMLAR = [
     oyuncular: ["Hugh Bonneville", "Michelle Dockery", "Maggie Smith", "Jim Carter"],
     turler: ["dram", "tarihi", "romantik"],
     temalar: ["konak", "aile bağları", "Birinci Dünya Savaşı", "evlilik", "sakin"],
+    afis: "/cf9vkwFmwvdzBlcpAYEVQfsKoTp.jpg",
     ozet: "Yirminci yüzyılın başında bir İngiliz malikânesinde yaşayan soylu aile ile alt katta çalışan hizmetlilerin değişen dünyaya uyum çabası.",
   },
   {
@@ -986,6 +1062,7 @@ const YAPIMLAR = [
     oyuncular: ["Şebnem Sönmez", "Engin Alkan", "Tuba Erdem", "Okan Selvi"],
     turler: ["komedi"],
     temalar: ["okul", "arkadaşlık", "mahalle", "İstanbul", "nostalji", "iç ısıtan"],
+    afis: "/xv2FEyLsR3VQhzEgoWU0X3R9L6I.jpg",
     ozet: "Bakkal Vahit ile eşi Zeliha'nın ahşap evinde kiracı olan dört kız öğrenci ile köyden gelen erkek öğrenciler, aynı çatı altında kavgalı ama sıcak bir hayat kurar.",
   },
   {
@@ -998,6 +1075,7 @@ const YAPIMLAR = [
     oyuncular: ["Vera Farmiga", "Patrick Wilson", "Lili Taylor", "Ron Livingston"],
     turler: ["korku", "gerilim"],
     temalar: ["doğaüstü", "perili ev", "aile bağları", "karanlık"],
+    afis: "/jYDRJq5hvD3L4nlOqVQKFHvclF6.jpg",
     ozet: "Yeni taşındıkları çiftlik evinde açıklanamayan olaylar yaşayan bir aile, doğaüstü vakaları araştıran Warren çiftinden yardım ister.",
   },
   {
@@ -1010,6 +1088,7 @@ const YAPIMLAR = [
     oyuncular: ["Anthony Perkins", "Janet Leigh", "Vera Miles", "John Gavin"],
     turler: ["korku", "gerilim"],
     temalar: ["cinayet", "ters köşe", "gizem", "kitap uyarlaması", "karanlık"],
+    afis: "/uFEF28UQcxKAWKhOrK6RhS9S1Yj.jpg",
     ozet: "Çaldığı parayla yola çıkan Marion, yağmurlu bir gecede ıssız Bates Motel'e sığınır. Otelin çekingen işletmecisi ve annesi hiç de sıradan değildir.",
   },
   {
@@ -1022,6 +1101,7 @@ const YAPIMLAR = [
     oyuncular: ["Cezmi Baskın", "Özgü Namal", "Umut Kurt", "Meral Okay"],
     turler: ["komedi", "dram"],
     temalar: ["müzik", "siyaset", "küçük kasaba", "baba ve çocuk", "duygusal"],
+    afis: "/lZoYN6OFLcg15Mp6jsF1z8SqCoT.jpg",
     ozet: "1982'de Adıyaman'da sıkıyönetim, yerel çalgıcılardan bir orkestra kurar. Şefin kızının öğrettiği marşın ne anlama geldiğini kimse bilmez.",
   },
   {
@@ -1036,6 +1116,7 @@ const YAPIMLAR = [
     oyuncular: ["Diego Luna", "Stellan Skarsgård", "Genevieve O'Reilly", "Denise Gough"],
     turler: ["bilim kurgu", "dram", "gerilim"],
     temalar: ["uzay", "siyaset", "casusluk", "distopya", "kaçış", "Star Wars"],
+    afis: "/n649NH6UQv3etlgc0pRgzs1ual0.jpg",
     ozet: "Yıldız Savaşları evreninde kendi derdine düşmüş Cassian Andor, İmparatorluk baskısı arttıkça direnişin önemli bir parçasına dönüşür.",
   },
   {
@@ -1048,6 +1129,7 @@ const YAPIMLAR = [
     oyuncular: ["Roy Scheider", "Robert Shaw", "Richard Dreyfuss", "Lorraine Gary"],
     turler: ["gerilim", "macera", "korku"],
     temalar: ["köpek balığı", "deniz", "hayatta kalma", "küçük kasaba", "kitap uyarlaması"],
+    afis: "/tZB1crCkYi3DI90lwYgZlnmeRw6.jpg",
     ozet: "Tatil sezonunun ortasında bir köpek balığı sahile dadanır. Kasabanın polis şefi, bir bilim insanı ve eski bir denizciyle avın peşine düşer.",
   },
   {
@@ -1060,6 +1142,7 @@ const YAPIMLAR = [
     oyuncular: ["Leonardo DiCaprio", "Mark Ruffalo", "Ben Kingsley", "Michelle Williams"],
     turler: ["gerilim", "dram"],
     temalar: ["gizem", "ters köşe", "ıssız ada", "hastane", "karanlık", "kitap uyarlaması"],
+    afis: "/epp8lnSQEWe9cYQACEhBDZTY18L.jpg",
     ozet: "1954'te iki federal görevli, bir adadaki akıl hastanesinden kaybolan hastayı aramaya gelir. Soruşturma ilerledikçe kimin doğruyu söylediği belirsizleşir.",
   },
   {
@@ -1074,6 +1157,7 @@ const YAPIMLAR = [
     oyuncular: ["Erdal Özyağcılar", "Ayşe Kökçü", "Ercan Yazgan", "Savaş Dinçel"],
     turler: ["aile", "komedi", "dram"],
     temalar: ["mahalle", "İstanbul", "nostalji", "sakin", "aile bağları"],
+    afis: "/3Px2e9XgpOhhofAUUT9NRmrARvq.jpg",
     ozet: "İstanbul'da bir apartmanın yöneticisinden kapıcısına bütün sakinlerinin yıllara yayılan gündelik dertleri ve sevinçleri.",
   },
   {
@@ -1090,6 +1174,7 @@ const YAPIMLAR = [
     kadro: "Seslendirenler",
     turler: ["animasyon", "macera", "fantastik", "aile"],
     temalar: ["büyü", "arkadaşlık", "yolculuk", "büyüme", "takım ruhu"],
+    afis: "/gAUonCrNweufL1lZQ5kihtWkqO0.jpg",
     ozet: "Yüz yıl buzun içinde kalan Aang, dört elementi de öğrenip dünyayı Ateş Ulusu'nun başlattığı savaştan kurtarmak zorundadır.",
   },
   {
@@ -1102,6 +1187,7 @@ const YAPIMLAR = [
     oyuncular: ["Guy Pearce", "Carrie-Anne Moss", "Joe Pantoliano", "Mark Boone Junior"],
     turler: ["gerilim", "suç"],
     temalar: ["hafıza", "intikam", "ters köşe", "zekâ oyunu", "gizem"],
+    afis: "/31yNVJl968krAHy3f5nFB6kLl7i.jpg",
     ozet: "Yeni anı biriktiremeyen Leonard, karısının katilini notlar, fotoğraflar ve dövmeler yardımıyla arar. Hikâye geriye doğru anlatılır.",
   },
   {
@@ -1114,6 +1200,7 @@ const YAPIMLAR = [
     oyuncular: ["Mete Horozoğlu", "Birce Akalay", "İlker Kızmaz", "Barış Bağcı"],
     turler: ["savaş", "dram"],
     temalar: ["askerlik", "arkadaşlık", "karanlık", "duygusal"],
+    afis: "/cxRoQLbjN8Fpmh4VlBjPcu4kfly.jpg",
     ozet: "Sınıra yakın bir tepedeki karakolu ve telsiz istasyonunu koruyan kırk asker, komutanları Mete Yüzbaşı ile saldırıyı beklerken evlerini ve korkularını düşünür.",
   },
   {
@@ -1126,6 +1213,7 @@ const YAPIMLAR = [
     oyuncular: ["Daniel Craig", "Ana de Armas", "Chris Evans", "Jamie Lee Curtis"],
     turler: ["suç", "komedi", "gerilim"],
     temalar: ["dedektif", "cinayet", "aile bağları", "ters köşe", "gizem", "kara mizah"],
+    afis: "/tZ6ABcJr1GeGff7fyEsReWXnXN.jpg",
     ozet: "Zengin bir polisiye yazarı doğum gününün ertesi sabahı ölü bulunur. Dedektif Benoit Blanc, herkesin bir şey sakladığı aileyi tek tek sorgular.",
   },
   {
@@ -1141,6 +1229,7 @@ const YAPIMLAR = [
     kadro: "Seslendirenler",
     turler: ["animasyon", "aksiyon", "fantastik"],
     temalar: ["anime", "canavar", "kıyamet sonrası", "askerlik", "karanlık", "çizgi roman", "ters köşe"],
+    afis: "/qlbcGr0EYKRICD0MTrIwnIztQna.jpg",
     ozet: "İnsanlık dev Titanlardan korunmak için yüksek surların ardında yaşar. Surlar yıkılınca Eren, onlarla savaşmaya yemin eder.",
   },
   {
@@ -1153,6 +1242,7 @@ const YAPIMLAR = [
     oyuncular: ["Ralph Fiennes", "Tony Revolori", "Saoirse Ronan", "Willem Dafoe"],
     turler: ["komedi", "macera", "dram"],
     temalar: ["soygun", "arkadaşlık", "kaçış", "kara mizah", "absürt"],
+    afis: "/hYdclrAOjWtxTgE7PZy102hTYAf.jpg",
     ozet: "İki savaş arasında ünlü bir otelin titiz kapıcısı Gustave ile genç yardımcısı, değerli bir tablo ve büyük bir miras yüzünden kovalanmaya başlar.",
   },
   {
@@ -1165,6 +1255,7 @@ const YAPIMLAR = [
     oyuncular: ["Muhammet Uzuner", "Yılmaz Erdoğan", "Taner Birsel", "Ahmet Mümtaz Taylan"],
     turler: ["dram", "suç"],
     temalar: ["cinayet", "polis", "sakin", "düşündürücü", "gizem"],
+    afis: "/tWZgd5cQmVhYlvWPV46ljBoWLDT.jpg",
     ozet: "Bir savcı, bir komiser, bir doktor ve iki zanlı, gömülen bir cesedi bulmak için gece boyunca bozkırda dolaşır.",
   },
   {
@@ -1177,6 +1268,7 @@ const YAPIMLAR = [
     oyuncular: ["Macaulay Culkin", "Joe Pesci", "Daniel Stern", "Catherine O'Hara"],
     turler: ["komedi", "aile"],
     temalar: ["Noel", "çocukluk", "soygun", "aile bağları", "iç ısıtan"],
+    afis: "/eW5LQO6pyd3WyFUvyeL5WAffZmL.jpg",
     ozet: "Kalabalık ailesi tatile çıkarken sekiz yaşındaki Kevin evde unutulur. Eve göz diken iki hırsıza karşı akıl almaz tuzaklar kurar.",
   },
   {
@@ -1192,6 +1284,7 @@ const YAPIMLAR = [
     oyuncular: ["Ahmet Kural", "Murat Cemcir", "Sadi Celil Cengiz"],
     turler: ["komedi"],
     temalar: ["sanat", "arkadaşlık", "absürt", "iş hayatı", "televizyon"],
+    afis: "/wEi5NmfKiCPL3Yx4U6TLrys1GDZ.jpg",
     ozet: "Kendi filmlerini çekme hayali kuran üç oyuncu, para biriktirmek için meslekleri anlatan bir program sunar ama hiçbir şey planladıkları gibi gitmez.",
   },
   {
@@ -1204,6 +1297,7 @@ const YAPIMLAR = [
     oyuncular: ["Charlie Chaplin", "Paulette Goddard", "Henry Bergman", "Chester Conklin"],
     turler: ["komedi", "dram"],
     temalar: ["iş hayatı", "geçim derdi", "kara mizah", "düşündürücü"],
+    afis: "/yJuBu0pW9Ig8NyVJf5q9dW2VWaC.jpg",
     ozet: "Fabrikanın hızına ayak uyduramayan küçük adam işsiz kalır. Yolda tanıştığı yoksul bir kızla birlikte daha iyi bir hayatın hayalini kurar.",
   },
   {
@@ -1219,6 +1313,7 @@ const YAPIMLAR = [
     kadro: "Seslendirenler",
     turler: ["animasyon", "gerilim", "suç"],
     temalar: ["anime", "zekâ oyunu", "dedektif", "doğaüstü", "karanlık", "çizgi roman"],
+    afis: "/iigTJJskR1PcjjXqxdyJwVB3BoU.jpg",
     ozet: "Adını yazdığı kişinin öldüğü bir defter bulan parlak öğrenci Light, dünyayı kendince düzeltmeye kalkınca dedektif L peşine düşer.",
   },
   {
@@ -1231,6 +1326,7 @@ const YAPIMLAR = [
     oyuncular: ["François Cluzet", "Omar Sy", "Anne Le Ny", "Audrey Fleurot"],
     turler: ["komedi", "dram"],
     temalar: ["arkadaşlık", "gerçek hikâye", "hastalık", "iç ısıtan", "umut"],
+    afis: "/tiyHlhIS4Tm6HK8XdwRZX4cc4tS.jpg",
     ozet: "Boynundan aşağısı felçli zengin Philippe, bakıcılığı aklından bile geçirmeyen Driss'i işe alır. Çok farklı iki hayat sıcak bir dostlukta buluşur.",
   },
   {
@@ -1243,6 +1339,7 @@ const YAPIMLAR = [
     oyuncular: ["Devrim Evin", "İbrahim Çelikkol", "Dilek Serbest", "Recep Aktuğ"],
     turler: ["tarihi", "savaş", "aksiyon"],
     temalar: ["Osmanlı", "İstanbul", "kraliyet", "heyecanlı"],
+    afis: "/heoytIIcboUKfzUjbJchGXKWP6v.jpg",
     ozet: "Genç yaşta tahta çıkan II. Mehmed, kimsenin alamadığı İstanbul'u fethetmek için dev toplar döktürür ve gemileri karadan yürütür.",
   },
   {
@@ -1255,6 +1352,7 @@ const YAPIMLAR = [
     oyuncular: ["Ryan Gosling", "Emma Stone", "John Legend", "Rosemarie DeWitt"],
     turler: ["romantik", "dram", "komedi"],
     temalar: ["müzik", "dans", "sanat", "imkânsız aşk", "duygusal"],
+    afis: "/xDBZNak6HyOEjKIbrjqDxllWXRn.jpg",
     ozet: "Los Angeles'ta oyuncu olmak isteyen Mia ile kendi caz kulübünü açmayı düşleyen Sebastian, aşkları ile hayalleri arasında denge kurmaya çalışır.",
   },
   {
@@ -1271,6 +1369,7 @@ const YAPIMLAR = [
     kadro: "Seslendirenler",
     turler: ["animasyon", "komedi", "aile", "fantastik"],
     temalar: ["gizem", "kardeşlik", "küçük kasaba", "doğaüstü", "çocukluk"],
+    afis: "/6kWUl4Rfvomz9VBsjzDsuQ3ZvrG.jpg",
     ozet: "Yaz tatilini büyük amcalarının yanında geçiren ikizler Dipper ile Mabel, bulundukları kasabada hiçbir şeyin göründüğü gibi olmadığını keşfeder.",
   },
   {
@@ -1283,6 +1382,7 @@ const YAPIMLAR = [
     oyuncular: ["Leonardo DiCaprio", "Kate Winslet", "Billy Zane", "Kathy Bates"],
     turler: ["romantik", "dram", "tarihi"],
     temalar: ["deniz", "felaket", "imkânsız aşk", "duygusal"],
+    afis: "/hEntfzxB8yUXIxqZY929dELjLsi.jpg",
     ozet: "Batmaz denilen geminin ilk seferinde üst sınıftan Rose ile üçüncü mevkide yolculuk eden ressam Jack, aralarındaki bütün farklara rağmen birbirine âşık olur.",
   },
   {
@@ -1298,6 +1398,7 @@ const YAPIMLAR = [
     oyuncular: ["Ahmet Kural", "Murat Cemcir", "Seda Bakan", "Şinasi Yurtsever"],
     turler: ["komedi", "aile"],
     temalar: ["kardeşlik", "aile bağları", "absürt", "mahalle"],
+    afis: "/5rsZr16V6yT4jyGB0QLkXi5yC5M.jpg",
     ozet: "Özdemir kardeşler, babalarının hayali olan borla çalışan motoru yapmaya uğraşırken aile, aşk ve para dertleri birbirine karışır.",
   },
   {
@@ -1310,6 +1411,7 @@ const YAPIMLAR = [
     oyuncular: ["Kıvanç Tatlıtuğ", "Mert Fırat", "Belçim Bilgin", "Farah Zeynep Abdullah"],
     turler: ["dram", "romantik", "tarihi"],
     temalar: ["şiir", "arkadaşlık", "hastalık", "imkânsız aşk", "gerçek hikâye", "duygusal"],
+    afis: "/wH4wE8wBuwDOIiLcLARzGOz2gSS.jpg",
     ozet: "1940'ların Zonguldak'ında verem hastası iki genç şair, aynı kıza duydukları ilgiyi bir şiir iddiasına dönüştürür.",
   },
   {
@@ -1322,6 +1424,7 @@ const YAPIMLAR = [
     oyuncular: ["Keira Knightley", "Matthew Macfadyen", "Rosamund Pike", "Judi Dench"],
     turler: ["romantik", "dram", "tarihi"],
     temalar: ["kitap uyarlaması", "evlilik", "kardeşlik", "sakin", "güçlü kadın"],
+    afis: "/kQI7KgSdh0UuHEkk2XWx7udA9Wd.jpg",
     ozet: "Beş kız kardeşten açık sözlü Elizabeth Bennet ile mesafeli Bay Darcy, ilk izlenimlerinin ne kadar yanıltıcı olduğunu yavaş yavaş öğrenir.",
   },
   {
@@ -1338,6 +1441,7 @@ const YAPIMLAR = [
     kadro: "Anlatan",
     turler: ["belgesel"],
     temalar: ["doğa", "hayvanlar", "deniz", "sakin"],
+    afis: "/bNcNxUtZ520d5de5s78onoiSiwQ.jpg",
     ozet: "Kutuplardan çöllere, derin mağaralardan yağmur ormanlarına kadar gezegenin en etkileyici köşeleri ve oralarda yaşayan canlılar.",
   },
   {
@@ -1349,6 +1453,7 @@ const YAPIMLAR = [
     oyuncular: ["Miles Teller", "J. K. Simmons", "Paul Reiser", "Melissa Benoist"],
     turler: ["dram"],
     temalar: ["müzik", "öğretmen", "okul", "rekabet", "heyecanlı"],
+    afis: "/q3Ev5vIC3fklycV9kfpVIdbRe14.jpg",
     ozet: "Büyük bir davulcu olmak isteyen Andrew, öğrencilerini sınırlarının ötesine iten acımasız bir müzik hocasının orkestrasına girer.",
   },
   {
@@ -1361,6 +1466,7 @@ const YAPIMLAR = [
     oyuncular: ["Robin Williams", "Ethan Hawke", "Robert Sean Leonard", "Josh Charles"],
     turler: ["dram"],
     temalar: ["okul", "öğretmen", "şiir", "arkadaşlık", "büyüme", "duygusal"],
+    afis: "/kz3DcDo6SOH1Yf18fQXQOj62lTu.jpg",
     ozet: "Kuralcı bir yatılı okula gelen edebiyat öğretmeni Keating, öğrencilerine şiiri sevdirirken kendi seslerini bulmaları için de cesaret verir.",
   },
   {
@@ -1376,6 +1482,7 @@ const YAPIMLAR = [
     kadro: "Anlatan",
     turler: ["belgesel"],
     temalar: ["doğa", "hayvanlar", "deniz", "düşündürücü", "sakin"],
+    afis: "/jX41B5T0d04YZohAWzr6eiSV3zn.jpg",
     ozet: "Dünyanın farklı yaşam alanlarını olağanüstü görüntülerle tanıtırken iklim değişikliğinin canlıları nasıl etkilediğini de gösterir.",
   },
   {
@@ -1388,6 +1495,7 @@ const YAPIMLAR = [
     oyuncular: ["Haluk Bilginer", "Demet Akbağ", "Melisa Sözen", "Nejat İşler"],
     turler: ["dram"],
     temalar: ["evlilik", "yalnızlık", "sakin", "düşündürücü", "kardeşlik"],
+    afis: "/y51wK57MWxxzJaMDUXBWDV2RlkU.jpg",
     ozet: "Kapadokya'da otel işleten eski oyuncu Aydın, kış bastırınca genç eşi ve kız kardeşiyle aynı çatı altında biriken kırgınlıklarla yüzleşir.",
   },
   {
@@ -1403,6 +1511,7 @@ const YAPIMLAR = [
     oyuncular: ["Aras Bulut İynemli", "Dilan Çiçek Deniz", "Ercan Kesal", "Erkan Kolçak Köstendil"],
     turler: ["aksiyon", "suç", "dram"],
     temalar: ["mafya", "mahalle", "İstanbul", "aile bağları", "intikam", "karanlık"],
+    afis: "/7aL9P5NLSgBjdChcwp4cH1OLdKf.jpg",
     ozet: "Babasının yönettiği mahalleden uzaklaşan Yamaç, ailesi tehlikeye düşünce Çukur'a dönüp hiç istemediği göreve geçmek zorunda kalır.",
   },
   {
@@ -1415,6 +1524,7 @@ const YAPIMLAR = [
     oyuncular: ["Russell Crowe", "Jennifer Connelly", "Ed Harris", "Paul Bettany"],
     turler: ["dram"],
     temalar: ["matematik", "biyografi", "gerçek hikâye", "hastalık", "umut", "duygusal"],
+    afis: "/iQNRCyDdb5wxOmmkou7t5kKKZaU.jpg",
     ozet: "Dahi matematikçi John Nash parlak bir kariyerin eşiğindeyken zihniyle zorlu bir mücadeleye girer. En büyük desteği eşi Alicia'dır.",
   },
   {
@@ -1427,6 +1537,7 @@ const YAPIMLAR = [
     oyuncular: ["Leonardo DiCaprio", "Tom Hanks", "Christopher Walken", "Amy Adams"],
     turler: ["suç", "dram", "komedi"],
     temalar: ["dolandırıcılık", "polis", "havacılık", "kaçış", "baba ve çocuk"],
+    afis: "/pMuNEWOF5Rio9PA7ZblZMkoaN2W.jpg",
     ozet: "Daha yirmisine gelmeden pilot, doktor ve avukat kılığına giren Frank Abagnale, sahte çekleriyle ülkeyi dolaşırken bir FBI ajanı onun izini sürer.",
   },
   {
@@ -1443,6 +1554,7 @@ const YAPIMLAR = [
     kadro: "Anlatan",
     turler: ["belgesel"],
     temalar: ["uzay", "bilim", "düşündürücü"],
+    afis: "/5o07ps0QZ0bNoRYxTn9cPdRWlUu.jpg",
     ozet: "Gökbilimci Neil deGrasse Tyson, evrenin başlangıcından atomların içine uzanan bir yolculukta büyük bilimsel keşifleri anlatır.",
   },
   {
@@ -1455,6 +1567,7 @@ const YAPIMLAR = [
     oyuncular: ["Henry Fonda", "Lee J. Cobb", "E. G. Marshall", "Jack Warden"],
     turler: ["dram", "suç"],
     temalar: ["mahkeme", "zekâ oyunu", "düşündürücü"],
+    afis: "/jA3MHw8Nl4sevDqhgS8ZptwXN8b.jpg",
     ozet: "Bir cinayet davasında on bir jüri üyesi hemen karar vermek ister. Tek bir kişinin şüphesi, kapalı odadaki herkesi yeniden düşünmeye zorlar.",
   },
   {
@@ -1467,6 +1580,7 @@ const YAPIMLAR = [
     oyuncular: ["Cem Yılmaz", "Berat Efe Parlar", "Okan Avcı", "Yılmaz Bayraktar"],
     turler: ["dram", "komedi"],
     temalar: ["çocukluk", "küçük kasaba", "nostalji", "iç ısıtan", "siyaset", "duygusal"],
+    afis: "/9SWxIHHQLNmILDBiksHus2Ej0tC.jpg",
     ozet: "1970'lerde Ege'de yaz tatilinde gazozcu Cibar Kemal'in yanında çıraklık yapan küçük Adem, ilk kez oruç tutmaya niyetlenir.",
   },
   {
@@ -1479,6 +1593,7 @@ const YAPIMLAR = [
     oyuncular: ["Taraji P. Henson", "Octavia Spencer", "Janelle Monáe", "Kevin Costner"],
     turler: ["dram", "tarihi"],
     temalar: ["matematik", "uzay", "güçlü kadın", "ırkçılık", "gerçek hikâye", "umut"],
+    afis: "/mcBOzZXgdsEd4ADWFvBQq3TzIYK.jpg",
     ozet: "1960'ların başında NASA'da çalışan üç siyah kadın matematikçi, ayrımcılığa rağmen Amerika'nın uzay yarışında kilit bir rol oynar.",
   },
   {
@@ -1494,6 +1609,7 @@ const YAPIMLAR = [
     oyuncular: ["Haluk Bilginer", "Cansu Dere", "Metin Akdülger", "Şebnem Bozoklu"],
     turler: ["suç", "gerilim", "dram"],
     temalar: ["seri katil", "hafıza", "hastalık", "polis", "düşündürücü", "karanlık"],
+    afis: "/vnAsH4kvVVQYQZZ4pf3rJKx1fcR.jpg",
     ozet: "Alzheimer olduğunu öğrenen emekli adliye memuru Agâh Beyoğlu, her şeyi unutmadan önce yıllardır aklından çıkmayan bir hesabı görmeye karar verir.",
   },
   {
@@ -1508,6 +1624,7 @@ const YAPIMLAR = [
     oyuncular: ["Wentworth Miller", "Dominic Purcell", "Sarah Wayne Callies", "Amaury Nolasco"],
     turler: ["aksiyon", "suç", "gerilim"],
     temalar: ["hapishane", "kaçış", "kardeşlik", "zekâ oyunu", "heyecanlı"],
+    afis: "/wnmNPaLvhnMeOqnWlhNkYCZxtda.jpg",
     ozet: "Suçsuz olduğuna inandığı ağabeyini idamdan kurtarmak isteyen mühendis Michael, planını dövmelerine gizleyip bilerek aynı hapishaneye girer.",
   },
   {
@@ -1520,6 +1637,7 @@ const YAPIMLAR = [
     oyuncular: ["Will Smith", "Jaden Smith", "Thandiwe Newton", "Brian Howe"],
     turler: ["dram"],
     temalar: ["baba ve çocuk", "umut", "gerçek hikâye", "geçim derdi", "iş hayatı", "duygusal"],
+    afis: "/39jT9HTTmWUSzDsPBhztN9k6lum.jpg",
     ozet: "Evsiz kalan Chris Gardner, küçük oğluyla sokaklarda ve sığınaklarda yaşarken ücretsiz bir stajı gerçek bir işe çevirmek için çabalar.",
   },
   {
@@ -1532,6 +1650,7 @@ const YAPIMLAR = [
     oyuncular: ["İsmail Hacıoğlu", "Kim Seol", "Çetin Tekindor", "Ali Atay"],
     turler: ["dram", "savaş"],
     temalar: ["gerçek hikâye", "baba ve çocuk", "askerlik", "duygusal"],
+    afis: "/ggtQgembIFKJcSSeuxJocOklasp.jpg",
     ozet: "Kore Savaşı'na giden Süleyman Astsubay, savaş alanında bulduğu kimsesiz küçük kızı yanına alır ve ona Ayla adını verir.",
   },
   {
@@ -1545,6 +1664,7 @@ const YAPIMLAR = [
     kadro: "Seslendirenler",
     turler: ["animasyon", "fantastik", "aile"],
     temalar: ["büyü", "doğaüstü", "anime", "çocukluk", "büyüme"],
+    afis: "/xvOEOMCzfV8qXkd1n1btZ8q4Psd.jpg",
     ozet: "Anne babasıyla taşınırken ruhların dünyasına giren Chihiro, onları kurtarabilmek için cadı Yubaba'nın hamamında çalışmaya başlar.",
   },
   {
@@ -1558,6 +1678,7 @@ const YAPIMLAR = [
     kadro: "Seslendirenler",
     turler: ["animasyon", "aile", "komedi", "macera"],
     temalar: ["oyuncak", "arkadaşlık", "çocukluk", "iç ısıtan"],
+    afis: "/4KAtscEx3Pt9YPpNuK3BO6irQn1.jpg",
     ozet: "Andy'nin gözde oyuncağı kovboy Woody, yeni gelen uzay polisi Buzz'ı kıskanır. İkisi evden uzağa düşünce birlikte çalışmaktan başka çareleri kalmaz.",
   },
   {
@@ -1571,6 +1692,7 @@ const YAPIMLAR = [
     oyuncular: ["Jenna Ortega", "Gwendoline Christie", "Emma Myers", "Hunter Doohan"],
     turler: ["fantastik", "komedi", "gerilim"],
     temalar: ["okul", "gizem", "doğaüstü", "cinayet", "kara mizah", "güçlü kadın"],
+    afis: "/9PFonBhy4cQy7Jz20NpMygczOkv.jpg",
     ozet: "Addams ailesinin asık suratlı kızı Wednesday, gönderildiği sıra dışı yatılı okulda hem yeni güçlerini tanır hem de bir cinayet dizisini araştırır.",
   },
   {
@@ -1584,6 +1706,7 @@ const YAPIMLAR = [
     kadro: "Seslendirenler",
     turler: ["animasyon", "aile", "macera"],
     temalar: ["hayvanlar", "kraliyet", "baba ve çocuk", "müzik", "büyüme", "duygusal"],
+    afis: "/fevIusz4PyAwrlU8CmIfATVJf3K.jpg",
     ozet: "Yavru aslan Simba, amcasının tuzağı yüzünden yurdundan uzaklaşır. Yeni dostlarıyla büyürken geçmişiyle yüzleşmesi gerektiğini anlar.",
   },
   {
@@ -1599,6 +1722,7 @@ const YAPIMLAR = [
     oyuncular: ["Erkan Petekkaya", "Ayça Bingöl", "Aras Bulut İynemli", "Farah Zeynep Abdullah"],
     turler: ["dram", "aile", "romantik"],
     temalar: ["aile bağları", "nostalji", "siyaset", "evlilik", "duygusal"],
+    afis: "/9EdummL201K7rYtcZ5z08yX8NKm.jpg",
     ozet: "1960'ların sonunda gemi kaptanı Ali'nin başka bir kadına âşık olması, eşi Cemile'nin ve dört çocuğunun hayatını yıllarca etkiler.",
   },
   {
@@ -1611,6 +1735,7 @@ const YAPIMLAR = [
     oyuncular: ["Engin Günaydın", "Demet Evgâr", "Erdal Özyağcılar", "Devrim Yakut"],
     turler: ["komedi", "romantik"],
     temalar: ["evlilik", "aile bağları", "İstanbul", "iç ısıtan"],
+    afis: "/lxA6UjZqRX1LFCQ6kgjpbCCP3JI.jpg",
     ozet: "Eşinden yeni ayrılan Fikret, Solmaz ile tanışır. Solmaz'ın kızı evlenmek isteyince de kendini damadın Adanalı ailesine karşı baba rolü yaparken bulur.",
   },
   {
@@ -1624,6 +1749,7 @@ const YAPIMLAR = [
     kadro: "Seslendirenler",
     turler: ["animasyon", "aile", "macera"],
     temalar: ["deniz", "hayvanlar", "baba ve çocuk", "yolculuk", "iç ısıtan"],
+    afis: "/vz6BmebarfIsK1ZSzSXonZsuY3c.jpg",
     ozet: "Ürkek palyaço balığı Marlin, dalgıçların yakaladığı oğlu Nemo'yu bulmak için unutkan Dory ile okyanusu boydan boya geçer.",
   },
   {
@@ -1638,6 +1764,7 @@ const YAPIMLAR = [
     oyuncular: ["David Suchet", "Hugh Fraser", "Philip Jackson", "Pauline Moran"],
     turler: ["suç", "gerilim"],
     temalar: ["dedektif", "cinayet", "gizem", "kitap uyarlaması", "zekâ oyunu", "nostalji"],
+    afis: "/6f4IVfbn8knb7RjdZlGLuW5guDc.jpg",
     ozet: 'Bıyıklarına düşkün Belçikalı dedektif Hercule Poirot, Agatha Christie\'nin romanlarındaki cinayetleri "küçük gri hücreleri" sayesinde çözer.',
   },
   {
@@ -1651,6 +1778,7 @@ const YAPIMLAR = [
     kadro: "Seslendirenler",
     turler: ["animasyon", "aile", "macera"],
     temalar: ["yolculuk", "duygusal", "arkadaşlık", "iç ısıtan"],
+    afis: "/c9QLSX3qEW8FO7UgT2pyfC1LDzb.jpg",
     ozet: "Yetmiş sekiz yaşındaki Carl, evini binlerce balonla uçurup eşiyle hayalini kurduğu yolculuğa çıkar. Yanlışlıkla küçük bir izci de onunla gelir.",
   },
   {
@@ -1664,6 +1792,7 @@ const YAPIMLAR = [
     kadro: "Seslendirenler",
     turler: ["animasyon", "bilim kurgu", "aile", "romantik"],
     temalar: ["robot", "uzay", "duygusal", "yalnızlık", "doğa", "distopya"],
+    afis: "/rVhrlk7GiRRCypNhykRElob9pEW.jpg",
     ozet: "İnsanların terk ettiği Dünya'da çöp toplayan küçük robot VOL-İ, gökten inen EVE'e gönlünü kaptırır ve peşinden uzaya gider.",
   },
   {
@@ -1676,6 +1805,7 @@ const YAPIMLAR = [
     oyuncular: ["Cem Yılmaz", "Ozan Güven", "Seda Bakan", "Zafer Algöz"],
     turler: ["komedi", "bilim kurgu"],
     temalar: ["zaman yolculuğu", "robot", "arkadaşlık", "Yeşilçam", "nostalji", "absürt"],
+    afis: "/3meMMp53LR3kWiRQm7mhS2pt4f4.jpg",
     ozet: "İnsan gibi yaşamak isteyen robot 216 Dünya'ya gelir. Arif'le birlikte yanlışlıkla 1969'a, Yeşilçam'ın renkli günlerine düşerler.",
   },
   {
@@ -1690,6 +1820,7 @@ const YAPIMLAR = [
     oyuncular: ["Tony Shalhoub", "Traylor Howard", "Ted Levine", "Jason Gray-Stanford"],
     turler: ["suç", "komedi", "dram"],
     temalar: ["dedektif", "cinayet", "zekâ oyunu", "iç ısıtan"],
+    afis: "/3axGMbUecXXOPSeG47v2i9wK5y5.jpg",
     ozet: "Pek çok takıntısı ve korkusu olan eski polis Adrian Monk, tam da bu özellikleri sayesinde herkesin gözden kaçırdığı ipuçlarını görür.",
   },
   {
@@ -1703,6 +1834,7 @@ const YAPIMLAR = [
     kadro: "Seslendirenler",
     turler: ["animasyon", "aile", "komedi"],
     temalar: ["çocukluk", "büyüme", "hafıza", "duygusal", "düşündürücü"],
+    afis: "/1EPfG2nVMhF5CDcAK0IeSsnBsVw.jpg",
     ozet: "On bir yaşındaki Riley yeni bir şehre taşınınca zihnindeki Neşe, Üzüntü, Öfke, Korku ve Tiksinti duyguları kontrolü ele almak için uğraşır.",
   },
   {
@@ -1718,6 +1850,7 @@ const YAPIMLAR = [
     kadro: "Seslendirenler",
     turler: ["animasyon", "aile", "komedi"],
     temalar: ["mahalle", "arkadaşlık", "çocukluk", "İstanbul", "nostalji"],
+    afis: "/yLWmCd8a59EPHsDzpCUxHEWnWqO.jpg",
     ozet: "Eski bir İstanbul mahallesinde büyüyen Hayri, Kamil, Akın, Mert, Sevim ve Hale'nin sokak oyunlarıyla dolu maceraları.",
   },
   {
@@ -1730,6 +1863,7 @@ const YAPIMLAR = [
     kadro: "Seslendirenler",
     turler: ["animasyon", "aile", "fantastik"],
     temalar: ["müzik", "aile bağları", "doğaüstü", "gizem", "duygusal"],
+    afis: "/f9Ro5x36UTDdHFrhnHeXqlhBVRF.jpg",
     ozet: "Müziğin yasak olduğu bir ailede büyüyen Miguel, Ölüler Günü'nde atalarının dünyasına geçer ve aile tarihindeki sırrı araştırır.",
   },
   {
@@ -1743,6 +1877,7 @@ const YAPIMLAR = [
     oyuncular: ["Rowan Atkinson"],
     turler: ["komedi", "aile"],
     temalar: ["absürt", "nostalji"],
+    afis: "/pUNQV35kDaKuejnXGNiUeEBurNE.jpg",
     ozet: "Neredeyse hiç konuşmayan Bay Bean, en basit günlük işleri bile akla gelmeyecek yollarla çözmeye çalışıp ortalığı birbirine katar.",
   },
   {
@@ -1755,6 +1890,7 @@ const YAPIMLAR = [
     oyuncular: ["Timuçin Esen", "Zerrin Tekindor", "Ayça Bingöl", "Erkan Can"],
     turler: ["dram"],
     temalar: ["müzik", "biyografi", "gerçek hikâye", "baba ve çocuk", "duygusal"],
+    afis: "/cbY2IlnNk85MqaPWgPZyJUD4vnz.jpg",
     ozet: "Müslüm Gürses'in Adana'da zor geçen çocukluğundan sahnelerde \"baba\" diye anıldığı yıllara uzanan hayat hikâyesi.",
   },
   {
@@ -1768,6 +1904,7 @@ const YAPIMLAR = [
     kadro: "Seslendirenler",
     turler: ["animasyon", "komedi", "fantastik", "aile"],
     temalar: ["masal", "ejderha", "arkadaşlık", "kraliyet"],
+    afis: "/cVeJ2kQ9qZmpud57iSKsANyAsNp.jpg",
     ozet: "Bataklığında huzur isteyen dev Şrek, evini geri almak için çenesi düşük bir eşekle birlikte Prenses Fiona'yı kurtarmaya gider.",
   },
   {
@@ -1781,6 +1918,7 @@ const YAPIMLAR = [
     kadro: "Seslendirenler",
     turler: ["animasyon", "komedi", "aile"],
     temalar: ["yemek", "hayvanlar", "arkadaşlık", "umut"],
+    afis: "/a7hjVvftDqdgqZidGyoDkpXWjtK.jpg",
     ozet: "Yemek yapmaya âşık fare Remy, Paris'in ünlü bir lokantasında acemi çırak Linguini ile gizli bir ortaklık kurar.",
   },
   {
@@ -1796,6 +1934,7 @@ const YAPIMLAR = [
     oyuncular: ["David Hasselhoff", "William Daniels", "Edward Mulhare", "Patricia McPherson"],
     turler: ["aksiyon", "macera", "bilim kurgu"],
     temalar: ["araba", "yapay zekâ", "nostalji", "polis"],
+    afis: "/t57NXzTrwp5rnPXiaX4BThrDxt1.jpg",
     ozet: "Michael Knight, konuşan ve kendi kendine giden süper otomobili KITT ile adaletin yetişemediği yerlerde insanlara yardım eder.",
   },
   {
@@ -1809,6 +1948,7 @@ const YAPIMLAR = [
     kadro: "Seslendirenler",
     turler: ["animasyon", "fantastik", "macera", "aile"],
     temalar: ["ejderha", "arkadaşlık", "baba ve çocuk", "kitap uyarlaması"],
+    afis: "/vurfC4fEqOw2lp6AESkbkIRcz9m.jpg",
     ozet: "Ejderhalarla savaşan Viking köyünde büyüyen Hıçkıdık, yaraladığı bir ejderhayla dost olunca bildiği her şeyi sorgular.",
   },
   {
@@ -1824,6 +1964,7 @@ const YAPIMLAR = [
     oyuncular: ["Uğur Polat", "Şebnem Bozoklu", "Erkan Kolçak Köstendil", "Kaan Yıldırım"],
     turler: ["komedi", "aksiyon", "romantik"],
     temalar: ["dolandırıcılık", "İstanbul", "mahalle", "takım ruhu", "iç ısıtan"],
+    afis: "/lpU3b1brJxtAWSU4ONKrHEgoAWx.jpg",
     ozet: "Kendine göre ilkeleri olan bir dolandırıcı ekibi, eski bir dostun ailesine yardım etmek için bir İstanbul mahallesine aile kılığında yerleşir.",
   },
   {
@@ -1837,6 +1978,7 @@ const YAPIMLAR = [
     kadro: "Seslendirenler",
     turler: ["animasyon", "aile", "macera", "komedi"],
     temalar: ["mahalle", "arkadaşlık", "hazine", "İstanbul", "çocukluk"],
+    afis: "/a0FhrGVasWT2tDTmcZmFOfSlP8J.jpg",
     ozet: "Kötü niyetli bir inşaat firması mahalledeki evleri yıkmaya kalkınca Rafadan Tayfa, eski bir söylentinin izini sürüp yerin altındaki tarihi dehlizleri arar.",
   },
   {
@@ -1850,6 +1992,7 @@ const YAPIMLAR = [
     kadro: "Anlatanlar",
     turler: ["belgesel", "aile"],
     temalar: ["hayvanlar", "doğa", "yolculuk", "hayatta kalma", "sakin"],
+    afis: "/7DuALkXeR3CK7xYVnvUAt8dOvWT.jpg",
     ozet: "İmparator penguenler her yıl Antarktika'nın dondurucu soğuğunda yavrularını büyütebilmek için kilometrelerce yürür.",
   },
   {
@@ -1864,6 +2007,7 @@ const YAPIMLAR = [
     oyuncular: ["Andrew Lincoln", "Norman Reedus", "Lauren Cohan", "Danai Gurira"],
     turler: ["korku", "dram"],
     temalar: ["zombi", "hayatta kalma", "kıyamet sonrası", "çizgi roman", "karanlık"],
+    afis: "/ng3cMtxYKt1OSQYqFlnKWnVsqNO.jpg",
     ozet: "Komadan uyandığında dünyanın zombilerle dolduğunu gören şerif yardımcısı Rick, ailesini bulup bir grup insanı hayatta tutmaya çalışır.",
   },
   {
@@ -1876,6 +2020,7 @@ const YAPIMLAR = [
     kadro: "Belgeselde yer alanlar",
     turler: ["belgesel", "macera"],
     temalar: ["dağcılık", "doğa", "spor", "gerçek hikâye", "heyecanlı"],
+    afis: "/v4QfYZMACODlWul9doN9RxE99ag.jpg",
     ozet: "Tırmanışçı Alex Honnold, yaklaşık dokuz yüz metrelik El Capitan kaya duvarına ip kullanmadan çıkmaya hazırlanır.",
   },
   {
@@ -1888,6 +2033,7 @@ const YAPIMLAR = [
     oyuncular: ["Aras Bulut İynemli", "Nisa Sofiya Aksongur", "Deniz Baysal", "İlker Aksum"],
     turler: ["dram"],
     temalar: ["baba ve çocuk", "hapishane", "duygusal", "umut", "askerlik"],
+    afis: "/sOfUbzu6OUL5cscGODPdpHn9C1g.jpg",
     ozet: "Zihinsel engelli Memo, işlemediği bir suçtan hapse atılır. Koğuş arkadaşları onu küçük kızı Ova ile buluşturmak için el birliği yapar.",
   },
   {
@@ -1901,6 +2047,7 @@ const YAPIMLAR = [
     kadro: "Belgeselde yer alan",
     turler: ["belgesel"],
     temalar: ["deniz", "hayvanlar", "doğa", "arkadaşlık", "sakin", "iç ısıtan"],
+    afis: "/hvTVZb7hBC8tZAGoEhH5eiMJu2B.jpg",
     ozet: "Hayatının zor bir döneminde her gün denize dalan Craig Foster, Güney Afrika kıyısında yaşayan bir ahtapotun güvenini kazanır.",
   },
   {
@@ -1916,6 +2063,7 @@ const YAPIMLAR = [
     oyuncular: ["Gökçe Bahadır", "Barış Arduç", "Asude Kalebek", "Salih Bademci"],
     turler: ["dram", "tarihi"],
     temalar: ["anne ve çocuk", "müzik", "İstanbul", "nostalji", "geçmişin yükü"],
+    afis: "/jHgMj6mtMHEBrFhmZaQCGFGYnFx.jpg",
     ozet: "1950'lerin Beyoğlu'sunda hapisten çıkan Matilda, bir gece kulübünde çalışırken yıllar önce bırakmak zorunda kaldığı kızıyla bağ kurmaya çalışır.",
   },
   {
@@ -1927,6 +2075,7 @@ const YAPIMLAR = [
     oyuncular: ["George Clooney", "Brad Pitt", "Matt Damon", "Julia Roberts"],
     turler: ["suç", "komedi", "gerilim"],
     temalar: ["soygun", "takım ruhu", "zekâ oyunu"],
+    afis: "/hQQCdZrsHtZyR6NbKH2YyCqd2fR.jpg",
     ozet: "Hapisten yeni çıkan Danny Ocean, on kişilik usta bir ekip toplayıp Las Vegas'ın üç kumarhanesini aynı gecede soymayı planlar.",
   },
   {
@@ -1941,6 +2090,7 @@ const YAPIMLAR = [
     oyuncular: ["Toby Stephens", "Molly Parker", "Taylor Russell", "Maxwell Jenkins"],
     turler: ["bilim kurgu", "macera", "aile"],
     temalar: ["uzay", "robot", "hayatta kalma", "aile bağları"],
+    afis: "/y8NJnTXzb4rio9uvVYFVrXEMofU.jpg",
     ozet: "Yeni bir yaşam kurmak için uzaya çıkan Robinson ailesi bilinmeyen bir gezegene düşer. Küçük Will burada gizemli bir robotla dost olur.",
   },
   {
@@ -1953,6 +2103,7 @@ const YAPIMLAR = [
     oyuncular: ["Robert Downey Jr.", "Chris Evans", "Scarlett Johansson", "Chris Hemsworth"],
     turler: ["aksiyon", "bilim kurgu", "macera"],
     temalar: ["süper kahraman", "çizgi roman", "takım ruhu", "uzaylı", "heyecanlı", "Marvel"],
+    afis: "/1sCJVLAqKGgKIZpKGXURjpKBwgu.jpg",
     ozet: "Loki, Dünya'yı ele geçirmek için uzaylı bir orduyla anlaşınca birbirine hiç benzemeyen kahramanlar tek bir ekip olmayı öğrenmek zorunda kalır.",
   },
   {
@@ -1965,6 +2116,7 @@ const YAPIMLAR = [
     oyuncular: ["Doğu Demirkol", "Murat Cemcir", "Bennu Yıldırımlar", "Hazar Ergüçlü"],
     turler: ["dram"],
     temalar: ["baba ve çocuk", "köy hayatı", "edebiyat", "geçim derdi", "sakin", "düşündürücü"],
+    afis: "/1uh8GqvjDYPs545zKToqjR0Pni4.jpg",
     ozet: "Üniversiteyi bitirip Çanakkale'deki köyüne dönen Sinan, yazdığı kitabı bastırmaya çalışırken babasının borçlarıyla da uğraşır.",
   },
   {
@@ -1976,6 +2128,7 @@ const YAPIMLAR = [
     oyuncular: ["Tom Cruise", "Miles Teller", "Jennifer Connelly", "Jon Hamm"],
     turler: ["aksiyon", "dram"],
     temalar: ["havacılık", "askerlik", "öğretmen", "takım ruhu", "heyecanlı"],
+    afis: "/n0YuM4f5lvGAP6MAW2kBIzugXnc.jpg",
     ozet: "Otuz yılı aşkın süredir uçan Maverick, genç pilotları neredeyse imkânsız bir göreve hazırlarken geçmişinden gelen bir yükle de yüzleşir.",
   },
   {
@@ -1990,6 +2143,7 @@ const YAPIMLAR = [
     oyuncular: ["James Franco", "Sarah Gadon", "George MacKay", "Chris Cooper"],
     turler: ["bilim kurgu", "dram", "gerilim"],
     temalar: ["zaman yolculuğu", "kitap uyarlaması", "imkânsız aşk", "siyaset", "öğretmen"],
+    afis: "/1fH41ccMKvgDTbbcCxWWH6fznah.jpg",
     ozet: "Lise öğretmeni Jake, bir lokantanın kilerindeki geçitten 1960'a gidip Başkan Kennedy suikastını önlemeye çalışır.",
   },
   {
@@ -2001,6 +2155,7 @@ const YAPIMLAR = [
     oyuncular: ["Sylvester Stallone", "Talia Shire", "Burt Young", "Carl Weathers"],
     turler: ["dram", "romantik"],
     temalar: ["boks", "spor", "umut", "geçim derdi"],
+    afis: "/oWABvAo7vWGGaFk37yUd0SKhrch.jpg",
     ozet: "Philadelphia'da geçim sıkıntısı çeken boksör Rocky Balboa'ya, dünya şampiyonuyla ringe çıkma fırsatı doğar.",
   },
   {
@@ -2016,6 +2171,7 @@ const YAPIMLAR = [
     oyuncular: ["Rutkay Aziz", "Savaş Dinçel", "Mahmut Cevher", "Ayda Aksel"],
     turler: ["tarihi", "savaş", "dram"],
     temalar: ["Kurtuluş Savaşı", "askerlik", "siyaset", "gerçek hikâye"],
+    afis: "/7k6ptprJ3HKiLzYyz00G9vsixfs.jpg",
     ozet: "Milli Mücadele'nin İnönü'den Büyük Taarruz'a uzanan yılları, Mustafa Kemal Paşa'nın ve cephedeki insanların gözünden anlatılır.",
   },
   {
@@ -2027,6 +2183,7 @@ const YAPIMLAR = [
     oyuncular: ["Robert De Niro", "Al Pacino", "Joe Pesci", "Ray Romano"],
     turler: ["suç", "dram"],
     temalar: ["mafya", "ihanet", "kitap uyarlaması", "yalnızlık", "siyaset"],
+    afis: "/mbm8k3GFhXS0ROd9AD1gqYbIFbM.jpg",
     ozet: "Yaşlı Frank Sheeran, kamyon şoförlüğünden mafyanın içine uzanan yıllarını ve sendika lideri Jimmy Hoffa ile dostluğunu anlatır.",
   },
   {
@@ -2039,6 +2196,7 @@ const YAPIMLAR = [
     oyuncular: ["Irmak Örnek", "Cansu Kurgun", "Ali Murat Özgen", "Sultan Köroğlu Kılıç"],
     turler: ["korku"],
     temalar: ["doğaüstü", "köy hayatı", "gizem", "karanlık"],
+    afis: "/j537aN6h9w06VipRHqFHnuFB1Ef.jpg",
     ozet: "Cin çıkarma iddialarına şüpheyle bakan bir psikiyatrist, bir hocayla birlikte genç bir kadının başına gelenleri kayda almak için köye gider.",
   },
   {
@@ -2053,6 +2211,7 @@ const YAPIMLAR = [
     oyuncular: ["Amybeth McNulty", "Geraldine James", "R. H. Thomson", "Lucas Jade Zumann"],
     turler: ["dram", "aile"],
     temalar: ["kitap uyarlaması", "çocukluk", "büyüme", "köy hayatı", "iç ısıtan", "güçlü kadın"],
+    afis: "/6P6tXhjT5tK3qOXzxF9OMLlG7iz.jpg",
     ozet: "1890'larda erkek çocuk bekleyen iki yaşlı kardeşin çiftliğine yanlışlıkla gönderilen hayalperest Anne, kendine orada bir yuva kurar.",
   },
   {
@@ -2065,6 +2224,7 @@ const YAPIMLAR = [
     oyuncular: ["Amy Adams", "Jeremy Renner", "Forest Whitaker", "Michael Stuhlbarg"],
     turler: ["bilim kurgu", "dram"],
     temalar: ["uzaylı", "dil", "gizem", "düşündürücü", "sakin", "duygusal"],
+    afis: "/gZbIAIOwkjapfhBGOzPMCdjdih3.jpg",
     ozet: "Dünyanın on iki noktasına inen dev araçlardaki ziyaretçilerin ne istediğini anlamak için dil bilimci Louise Banks göreve çağrılır.",
   },
 ];

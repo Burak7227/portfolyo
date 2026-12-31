@@ -32,6 +32,7 @@ function temaDugmesiniKur() {
 
 const LISTE_ANAHTARI = "ne-izlesem-liste";
 const SAYFA_BOYU = 6;
+const AFIS_ADRESI = "https://image.tmdb.org/t/p/w342";
 
 let sonuc = null;
 let sira = [];
@@ -74,11 +75,25 @@ function sureYazisi(yapim) {
 
 function kapagiDoldur(kutu, yapim, adiOlsun = true) {
   kutu.innerHTML = kapakCiz(yapim);
-  if (!adiOlsun) return;
-  const ad = document.createElement("span");
-  ad.className = `kapak-ad ${kapakYaziSinifi(yapim.ad)}`;
-  ad.textContent = yapim.ad;
-  kutu.append(ad);
+  if (adiOlsun) {
+    const ad = document.createElement("span");
+    ad.className = `kapak-ad ${kapakYaziSinifi(yapim.ad)}`;
+    ad.textContent = yapim.ad;
+    kutu.append(ad);
+  }
+  kutu.append(afisHazirla(yapim));
+}
+
+function afisHazirla(yapim) {
+  const afis = document.createElement("img");
+  afis.className = "afis";
+  afis.alt = "";
+  afis.loading = "lazy";
+  afis.referrerPolicy = "no-referrer";
+  afis.addEventListener("load", () => afis.classList.add("yuklendi"));
+  afis.addEventListener("error", () => afis.remove());
+  afis.src = AFIS_ADRESI + yapim.afis;
+  return afis;
 }
 
 function bilgiYaz(satir, baslik, kisiler) {

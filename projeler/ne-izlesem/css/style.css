@@ -819,7 +819,7 @@ section:focus {
 
 .kart article {
   display: grid;
-  grid-template: "kapak bas" auto "kapak yazi" 1fr "kocan kocan" auto / 192px minmax(0, 1fr);
+  grid-template: "kapak bas" auto "kapak yazi" 1fr "kocan kocan" auto / 222px minmax(0, 1fr);
   height: 100%;
   border: var(--cerceve) solid var(--cizgi);
   background: var(--yuzey);
@@ -1045,6 +1045,20 @@ section:focus {
   height: 100%;
 }
 
+.afis {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 260ms ease;
+}
+
+.afis.yuklendi {
+  opacity: 1;
+}
+
 .kapak-ad {
   position: absolute;
   right: 7cqw;
@@ -1094,7 +1108,7 @@ section:focus {
 #kayitlar .kapak {
   grid-area: auto;
   align-self: stretch;
-  min-height: 78px;
+  min-height: 83px;
 }
 
 #kayitlar p {
@@ -1131,6 +1145,24 @@ section:focus {
   padding-block: 26px;
   border-top: var(--cerceve) solid var(--cizgi);
   font-size: 0.9375rem;
+}
+
+.kaynak {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 14px;
+}
+
+.kaynak a {
+  display: block;
+  padding: 10px 12px;
+  background: #0d253f;
+}
+
+.kaynak img {
+  display: block;
 }
 
 .tema-dugme {
@@ -1354,7 +1386,7 @@ section:focus {
   }
 
   .kart .kapak {
-    min-height: 136px;
+    min-height: 173px;
     border-bottom: var(--cerceve) solid var(--cizgi);
   }
 

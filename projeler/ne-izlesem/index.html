@@ -9,6 +9,7 @@
       content="Yazdığın kelimelere ya da seçtiğin kategorilere göre film ve dizi öneren sayfa. Her öneride kısa özet, süre ve oyuncular var."
     />
     <link rel="icon" href="ikon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://image.tmdb.org" />
     <link rel="stylesheet" href="css/style.css" />
     <script src="js/filmler.js"></script>
     <script src="js/sozluk.js"></script>
@@ -167,10 +168,18 @@
     </main>
 
     <footer class="alt">
-      <p class="kap">
-        Listede 105 film ve 55 dizi var. Yıl, süre ve oyuncu bilgileri Aralık 2026'da Vikipedi ve Vikiveri ile
-        karşılaştırıldı. Kapaklar gerçek afiş değildir, hepsini sayfa kendisi çizer.
-      </p>
+      <div class="kap">
+        <p>
+          Listede 105 film ve 55 dizi var. Yıl, süre ve oyuncu bilgileri Aralık 2026'da Vikipedi ve Vikiveri ile
+          karşılaştırıldı. Afişler TMDB'den yüklenir; açılmayan afişin yerine sayfanın çizdiği kapak görünür.
+        </p>
+        <p class="kaynak">
+          <a href="https://www.themoviedb.org/" target="_blank" rel="noopener"
+            ><img src="tmdb.svg" alt="TMDB" width="123" height="16"
+          /></a>
+          <span lang="en">This product uses the TMDB API but is not endorsed or certified by TMDB.</span>
+        </p>
+      </div>
     </footer>
 
     <button class="tema-dugme" type="button" aria-label="Koyu temaya geç">
