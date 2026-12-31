@@ -229,6 +229,11 @@ input {
   font-size: 0.9375rem;
 }
 
+.alt p {
+  max-width: 82ch;
+  text-wrap: pretty;
+}
+
 .ayarlar {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -612,6 +617,8 @@ legend {
   background: var(--ana);
   color: var(--ana-yazi);
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
   visibility: hidden;
 }
 

@@ -39,5 +39,9 @@ document.addEventListener("DOMContentLoaded", () => {
     if (olay.key === TEMA_ANAHTARI) temayiUygula(kayitliTema());
   });
 
+  window.addEventListener("pageshow", (olay) => {
+    if (olay.persisted) temayiUygula(kayitliTema());
+  });
+
   temayiUygula(kok.dataset.tema);
 });

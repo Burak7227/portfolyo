@@ -12,6 +12,7 @@ const canliTuval = bul("#canli-onizleme");
 const oynatDugmesi = bul("#oynat");
 const videoDugmesi = bul("#video");
 const durumYazisi = bul(".durum");
+const hazirlikYazisi = bul(".hazirlaniyor");
 
 const azHareket = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -42,19 +43,36 @@ function kategorileriKur() {
   }
 }
 
-function kucukResimleriCiz(metin, no) {
+async function kucukFotografCiz(tarif, hedef) {
+  const { resim } = await fotografYukle(fotografSec(tarif).ad);
+  [hedef.width, hedef.height] = [216, 216];
+  resmiOrt(hedef.getContext("2d"), resim, 216, 216);
+}
+
+function kucukResimleriCiz(metin, no, cizim) {
   const bostaCalistir = window.requestIdleCallback || ((is) => setTimeout(is, 60));
   const sira = [...RESSAMLAR];
   function sonraki() {
     const ressam = sira.shift();
     if (!ressam || no !== isNo) return;
+    const hedef = bul(`.kucuk-${ressam.kimlik}`);
+    if (cizim && ressam.kimlik === durum.kategori) {
+      [hedef.width, hedef.height] = [216, 216];
+      resmiOrt(hedef.getContext("2d"), cizim.resim, 216, 216);
+      bostaCalistir(sonraki);
+      return;
+    }
+    if (ressam.hazirla) {
+      kucukFotografCiz(tarifKur(metin, ressam.kimlik, "tablet", 1), hedef).catch(console.error);
+      bostaCalistir(sonraki);
+      return;
+    }
     const pikselMi = ressam.kimlik === "piksel";
     const kenar = pikselMi ? 300 : 220;
     const [x, y, parca] = pikselMi ? [114, 60, 144] : [0, 0, kenar];
     const tarif = { ...tarifKur(metin, ressam.kimlik, "tablet", 1), olcu: { en: kenar, boy: kenar } };
     const tuval = tuvalYap(kenar, kenar);
     ressam.ciz(tuval.getContext("2d"), kenar, kenar, tarif);
-    const hedef = bul(`.kucuk-${ressam.kimlik}`);
     [hedef.width, hedef.height] = [216, 216];
     const c = hedef.getContext("2d");
     c.imageSmoothingEnabled = !pikselMi;
@@ -99,11 +117,75 @@ function metniDenetle() {
   return metin;
 }
 
+let uretimIptal = new AbortController();
+
+function haberVer(yazi) {
+  hazirlikYazisi.textContent = yazi;
+}
+
+async function yapayZekayaCizdir(tarif, ressam, sira, isaret) {
+  await bekle(450, isaret);
+  const bas = performance.now();
+  let asama = "";
+  const goster = () => haberVer(`${asama}: ${Math.round((performance.now() - bas) / 1000)} sn`);
+  const sayac = setInterval(() => asama && goster(), 1000);
+  try {
+    return await yapayZekaCiz({
+      metin: durum.metin,
+      kategori: ressam.kimlik,
+      platform: durum.platform,
+      olcu: tarif.olcu,
+      sira,
+      isaret,
+      haber(yazi) {
+        asama = /\d/.test(yazi) ? "" : yazi;
+        if (asama) goster();
+        else haberVer(yazi);
+      },
+    });
+  } finally {
+    clearInterval(sayac);
+  }
+}
+
+async function sahneyiHazirla(tarif, cizim) {
+  if (!cizim) {
+    const foto = fotografSec(tarif);
+    const { resim, maske } = await fotografYukle(foto.ad);
+    tarif.sahne = sahneKur(resim, tarif);
+    tarif.sahne.gokHizi = foto.gokHizi ?? 1;
+    maskeyiTak(tarif.sahne, maske);
+    return;
+  }
+  tarif.fotoKaynagi = "yapayzeka";
+  const sahne = sahneKur(cizim.resim, tarif);
+  tarif.sahne = sahne;
+  if (cizim.maske) maskeyiTak(sahne, cizim.maske);
+  else
+    resmiCozumle(cizim.resim, (maske) => {
+      if (maske.asama === "derinlik") cizim.maske = maske;
+      maskeyiTak(sahne, maske, maske.asama);
+    });
+}
+
+function cizimiYerlestir(c, en, boy, cizim, ressam) {
+  if (ressam.kimlik !== "piksel") return resmiOrt(c, cizim.resim, en, boy);
+  const nokta = Math.round(Math.min(en, boy) / 216);
+  const kucuk = tuvalYap(en / nokta, boy / nokta);
+  const k = kucuk.getContext("2d");
+  resmiOrt(k, cizim.resim, kucuk.width, kucuk.height);
+  c.imageSmoothingEnabled = false;
+  c.drawImage(kucuk, 0, 0, en, boy);
+}
+
 async function uret(sira = 1) {
   const metin = metniDenetle();
   if (metin === null) return;
 
   const no = ++isNo;
+  uretimIptal.abort();
+  uretimIptal = new AbortController();
+  const isaret = uretimIptal.signal;
   videoIptal?.abort();
   canliyiDurdur();
   Object.assign(durum, { metin, kategori: secilen("kategori"), platform: secilen("platform"), sira });
@@ -111,6 +193,7 @@ async function uret(sira = 1) {
   bul(".kategori-aciklama").textContent = `${ressam.ad}: ${ressam.aciklama}.`;
   cihaz.dataset.cihaz = durum.platform.replace("2k", "");
   sahne.setAttribute("aria-busy", "true");
+  haberVer("Hazırlanıyor");
   durumYazisi.textContent = "Arka plan hazırlanıyor.";
   await ekraniBekle();
   if (no !== isNo) return;
@@ -118,15 +201,31 @@ async function uret(sira = 1) {
   try {
     const tarif = tarifKur(metin, durum.kategori, durum.platform, sira);
     const { en, boy } = tarif.olcu;
+    const fotografYeter = ressam.hazirla && sira === 1 && fotografiTaniyorMu(tarif);
+    let cizim = null;
+    let ulasilamadi = false;
+    if (secilen("yontem") === "yapayzeka" && !fotografYeter) {
+      try {
+        cizim = await yapayZekayaCizdir(tarif, ressam, sira, isaret);
+      } catch (hata) {
+        if (isaret.aborted) return;
+        console.error(hata);
+        ulasilamadi = true;
+      }
+    }
+    if (ressam.hazirla) await sahneyiHazirla(tarif, cizim);
+    if (no !== isNo) return;
     [onizleme.width, onizleme.height] = [en, boy];
-    ressam.ciz(onizleme.getContext("2d"), en, boy, tarif);
+    if (cizim && !ressam.hazirla) cizimiYerlestir(onizleme.getContext("2d"), en, boy, cizim, ressam);
+    else ressam.ciz(onizleme.getContext("2d"), en, boy, tarif);
     durum.tarif = tarif;
     onizleme.setAttribute("aria-label", `${ressam.ad} türünde arka plan: ${metin}`);
-    anlasilanlariYaz(tarif, ressam);
+    anlasilanlariYaz(tarif, ressam, { cizim, ulasilamadi, fotografYeter });
     canliyiHazirla(ressam, tarif);
     durumYazisi.textContent = `Hazır: ${ressam.ad}, ${tarif.olcu.ad.toLocaleLowerCase("tr")}, ${en} x ${boy}, ${sira}. çeşit.`;
-    kucukResimleriCiz(metin, no);
+    kucukResimleriCiz(metin, no, cizim);
   } catch (hata) {
+    if (no !== isNo) return;
     console.error(hata);
     durumYazisi.textContent = "Bu resmi çizerken bir sorun çıktı. “Başka bir tane”yi dener misin?";
   }
@@ -202,6 +301,11 @@ function dosyayiIndir(veri, ad) {
 
 function pngIndir() {
   if (!durum.tarif) return;
+  const ressam = ressamBul(durum.kategori);
+  if (ressam.hazirla && !videoIptal) {
+    const { en, boy } = durum.tarif.olcu;
+    ressam.hazirla(en, boy, durum.tarif)(onizleme.getContext("2d"), canli.gecen);
+  }
   onizleme.toBlob((veri) => {
     const ad = dosyaAdi(".png", durum.tarif.olcu);
     dosyayiIndir(veri, ad);
@@ -258,13 +362,33 @@ function satirYap(guclu, yazi) {
   return satir;
 }
 
-function anlasilanlariYaz(tarif, ressam) {
+function cizimiAnlat({ cizen, ingilizce }) {
+  bul(".anlasilan h2").textContent = "Yapay zekâya ne anlattım?";
+  bul(".kelime-listesi").replaceChildren(satirYap(durum.metin, ingilizce));
+  const not =
+    cizen === "Pollinations"
+      ? "Z-Image Turbo şu an çizemedi, günlük ücretsiz hakkı dolmuş olabilir. Bu resmi yedek servis Pollinations çizdi, köşedeki damga onun."
+      : `Resmi ${cizen} modeli çizdi. Beğenmezsen “Başka bir tane” de, yeniden çizsin.`;
+  bul(".notlar").replaceChildren(satirYap("", not));
+}
+
+function anlasilanlariYaz(tarif, ressam, { cizim, ulasilamadi, fotografYeter }) {
+  if (cizim) return cizimiAnlat(cizim);
+  bul(".anlasilan h2").textContent = "Kelimelerinden ne anladım?";
   const turler = new Map();
   for (const { yazi, anlam } of tarif.kelimeler) turler.set(yazi, anlam ? TUR_YAZISI[anlam.tur] : "tanımadım");
   bul(".kelime-listesi").replaceChildren(...[...turler].map(([yazi, tur]) => satirYap(yazi, tur)));
 
   const notlar = [];
-  if (tarif.bilinmeyen.length) notlar.push("Tanımadığım kelimeler yalnız renkleri ve yerleşimi etkiledi.");
+  const yapayZekaAcik = secilen("yontem") === "yapayzeka";
+  if (ulasilamadi)
+    notlar.push("Yapay zekâya şu an ulaşamadım, bu yüzden elimdekiyle hazırladım. Birazdan yeniden “Üret”e bas.");
+  else if (fotografYeter && yapayZekaAcik)
+    notlar.push(
+      "Bu manzara için gerçek bir fotoğrafı canlandırdım. “Başka bir tane” dersen yapay zekâ yenisini çizer.",
+    );
+  if (tarif.bilinmeyen.length && !yapayZekaAcik)
+    notlar.push("Tanımadığım kelimeleri çizemem. Onlar için “Kim çizsin?” bölümünden Yapay zekâ'yı seç.");
   for (const tur of ["yer", "zaman", "hava", "mevsim"]) {
     const ayni = tarif.kelimeler.filter((k) => k.anlam?.tur === tur);
     if (new Set(ayni.map((k) => k.anlam.deger)).size > 1)
