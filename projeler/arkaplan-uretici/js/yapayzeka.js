@@ -2,6 +2,7 @@
 
 const Z_IMAGE = "https://tongyi-mai-z-image-turbo.hf.space/gradio_api/call/generate";
 const POLLINATIONS = "https://image.pollinations.ai/prompt/";
+const CLOUDFLARE = "";
 const MYMEMORY = "https://api.mymemory.translated.net/get";
 
 const POLLINATIONS_ALANI = 768 * 768;
@@ -12,6 +13,13 @@ const Z_OLCULERI = {
   tablet: "1296x1728 ( 3:4 )",
   bilgisayar: "1536x864 ( 16:9 )",
   bilgisayar2k: "2048x1152 ( 16:9 )",
+};
+
+const FLUX_OLCULERI = {
+  telefon: { en: 688, boy: 1520 },
+  tablet: { en: 880, boy: 1168 },
+  bilgisayar: { en: 1344, boy: 752 },
+  bilgisayar2k: { en: 1344, boy: 752 },
 };
 
 const STILLER = {
@@ -245,6 +253,17 @@ async function zImageCiz(istem, platform, tohum, isaret) {
   return resim.blob();
 }
 
+async function fluxCiz(istem, platform, tohum, isaret) {
+  const yanit = await fetch(CLOUDFLARE, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ istem, ...FLUX_OLCULERI[platform], tohum: tohum % 1000000 }),
+    signal: sureli(isaret, 60000),
+  });
+  if (!yanit.ok) throw new Error(`flux ${yanit.status}`);
+  return yanit.blob();
+}
+
 async function pollinationsCiz(istem, { en, boy }, tohum, isaret, haber) {
   const olcek = Math.sqrt(POLLINATIONS_ALANI / (en * boy));
   const uzunBoy = Math.round(boy + POLLINATIONS_ALT_PAYI / olcek);
@@ -297,6 +316,16 @@ async function yapayZekaCiz({ metin, kategori, platform, sira, olcu, isaret, hab
       if (isaret.aborted) throw hata;
       console.warn("Z-Image çizemedi, yedek servise geçiliyor.", hata);
       zUygunAn = performance.now() + Z_DINLENME;
+    }
+  }
+  if (!sonuc && CLOUDFLARE) {
+    haber("Yapay zekâ çiziyor");
+    try {
+      const veri = await fluxCiz(istemKur(ingilizce, kategori), platform, tohum, isaret);
+      sonuc = { veri, cizen: "FLUX.2" };
+    } catch (hata) {
+      if (isaret.aborted) throw hata;
+      console.warn("FLUX.2 çizemedi, yedek servise geçiliyor.", hata);
     }
   }
   if (!sonuc) {
