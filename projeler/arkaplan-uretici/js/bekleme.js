@@ -19,11 +19,10 @@ const SAHNE_SURESI = CIZME_SURESI + DURMA_SURESI + SILME_SURESI;
 const beklemeEkrani = document.querySelector(".bekleme");
 const beklemeCizgi = beklemeEkrani.querySelector(".bekleme-cizgi");
 const beklemeKalem = beklemeEkrani.querySelector(".bekleme-kalem");
-const beklemeDolgu = beklemeEkrani.querySelector(".bekleme-dolgu");
 const beklemeSure = beklemeEkrani.querySelector(".bekleme-sure");
 const beklemeAzHareket = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-const bekleyis = { bas: 0, cizimBasi: 0, siraBasi: 0, siraSonu: 0, sahne: -1, boy: 0, istek: 0, kapanis: null };
+const bekleyis = { bas: 0, cizimBasi: 0, sahne: -1, boy: 0, istek: 0, kapanis: null };
 
 const yumusat = (x) => (x < 0.5 ? 2 * x * x : 1 - (2 - 2 * x) ** 2 / 2);
 
@@ -51,20 +50,10 @@ function beklemeCizimi(simdi) {
   beklemeKalem.setAttribute("transform", `translate(${uc.x} ${uc.y - kalkis}) rotate(${titreme})`);
 }
 
-function beklemeSuresi(simdi) {
-  const { bas, siraBasi, siraSonu } = bekleyis;
-  const siradaMi = simdi < siraSonu;
-  beklemeSure.textContent = siradaMi
-    ? `${Math.ceil((siraSonu - simdi) / 1000)} sn kaldı`
-    : `${Math.floor((simdi - bas) / 1000)} sn geçti`;
-  beklemeDolgu.classList.toggle("gidip-gelen", !siradaMi);
-  beklemeDolgu.style.transform = siradaMi ? `scaleX(${(simdi - siraBasi) / (siraSonu - siraBasi)})` : "";
-}
-
 function beklemeKaresi() {
   const simdi = performance.now();
   beklemeCizimi(simdi);
-  beklemeSuresi(simdi);
+  beklemeSure.textContent = `${Math.floor((simdi - bekleyis.bas) / 1000)} sn geçti`;
   bekleyis.istek = requestAnimationFrame(beklemeKaresi);
 }
 
@@ -75,7 +64,6 @@ function beklemeyiBaslat(metin) {
   bekleyis.kapanis?.cancel();
   bekleyis.kapanis = null;
   bekleyis.bas = performance.now();
-  bekleyis.siraSonu = 0;
   beklemeEkrani.querySelector(".bekleme-metin").textContent = `“${metin}”`;
   if (acik) return;
   bekleyis.cizimBasi = bekleyis.bas;
@@ -85,9 +73,7 @@ function beklemeyiBaslat(metin) {
   beklemeKaresi();
 }
 
-function beklemeyiYaz(yazi, kalanSaniye = 0) {
-  bekleyis.siraBasi = performance.now();
-  bekleyis.siraSonu = kalanSaniye ? bekleyis.siraBasi + kalanSaniye * 1000 : 0;
+function beklemeyiYaz(yazi) {
   beklemeEkrani.querySelector(".bekleme-yazi").textContent = yazi;
 }
 

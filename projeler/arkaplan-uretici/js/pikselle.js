@@ -1,59 +1,59 @@
 "use strict";
 
 const PIKSEL_SATIRI = 180;
-const PIKSEL_RENGI = 32;
+const PIKSEL_RENGI = 40;
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
 
-function paletCikar(veri) {
-  const ornekler = [];
-  for (let i = 0; i < veri.length; i += 12) ornekler.push([veri[i], veri[i + 1], veri[i + 2]]);
+const renkFarki = ([r, g, b], [r2, g2, b2]) => 2 * (r - r2) ** 2 + 4 * (g - g2) ** 2 + 3 * (b - b2) ** 2;
 
-  const kutular = [ornekler];
-  while (kutular.length < PIKSEL_RENGI) {
-    let secilen = -1;
-    let enGenis = 0;
-    let kanal = 0;
-    kutular.forEach((kutu, no) => {
-      for (let k = 0; k < 3; k++) {
-        let az = 255;
-        let cok = 0;
-        for (const renk of kutu) {
-          if (renk[k] < az) az = renk[k];
-          if (renk[k] > cok) cok = renk[k];
-        }
-        const genislik = (cok - az) * Math.cbrt(kutu.length);
-        if (kutu.length > 1 && genislik > enGenis) [secilen, enGenis, kanal] = [no, genislik, k];
-      }
+function enYakin(palet, renk) {
+  let sonuc = 0;
+  let enAz = Infinity;
+  for (let i = 0; i < palet.length; i++) {
+    const fark = renkFarki(palet[i], renk);
+    if (fark < enAz) [sonuc, enAz] = [i, fark];
+  }
+  return sonuc;
+}
+
+function renkleriTopla(veri) {
+  const kovalar = new Map();
+  for (let i = 0; i < veri.length; i += 4) {
+    const no = ((veri[i] >> 3) << 10) | ((veri[i + 1] >> 3) << 5) | (veri[i + 2] >> 3);
+    if (!kovalar.has(no)) kovalar.set(no, [0, 0, 0, 0]);
+    const kova = kovalar.get(no);
+    for (let k = 0; k < 3; k++) kova[k] += veri[i + k];
+    kova[3]++;
+  }
+  return [...kovalar.values()].map(([r, g, b, adet]) => ({
+    renk: [r / adet, g / adet, b / adet],
+    agirlik: Math.sqrt(adet),
+  }));
+}
+
+function paletCikar(veri) {
+  const renkler = renkleriTopla(veri).sort((a, b) => b.agirlik - a.agirlik);
+  let palet = [renkler[0].renk];
+  const farklar = renkler.map(() => Infinity);
+  while (palet.length < Math.min(PIKSEL_RENGI, renkler.length)) {
+    let secilen = 0;
+    renkler.forEach(({ renk, agirlik }, no) => {
+      farklar[no] = Math.min(farklar[no], renkFarki(palet.at(-1), renk) * agirlik);
+      if (farklar[no] > farklar[secilen]) secilen = no;
     });
-    if (secilen < 0) break;
-    const kutu = kutular[secilen].sort((a, b) => a[kanal] - b[kanal]);
-    kutular.splice(secilen, 1, kutu.slice(0, kutu.length >> 1), kutu.slice(kutu.length >> 1));
+    palet.push(renkler[secilen].renk);
   }
 
-  let palet = kutular.map((kutu) => [0, 1, 2].map((k) => kutu.reduce((t, renk) => t + renk[k], 0) / kutu.length));
   for (let tur = 0; tur < 5; tur++) {
     const toplam = palet.map(() => [0, 0, 0, 0]);
-    for (const [r, g, b] of ornekler) {
-      const t = toplam[enYakin(palet, r, g, b)];
-      t[0] += r;
-      t[1] += g;
-      t[2] += b;
-      t[3]++;
+    for (const { renk, agirlik } of renkler) {
+      const t = toplam[enYakin(palet, renk)];
+      for (let k = 0; k < 3; k++) t[k] += renk[k] * agirlik;
+      t[3] += agirlik;
     }
     palet = palet.map((renk, no) => (toplam[no][3] ? toplam[no].slice(0, 3).map((t) => t / toplam[no][3]) : renk));
   }
   return palet;
-}
-
-function enYakin(palet, r, g, b) {
-  let sonuc = 0;
-  let enAz = Infinity;
-  for (let i = 0; i < palet.length; i++) {
-    const [pr, pg, pb] = palet[i];
-    const uzaklik = 2 * (pr - r) ** 2 + 4 * (pg - g) ** 2 + 3 * (pb - b) ** 2;
-    if (uzaklik < enAz) [sonuc, enAz] = [i, uzaklik];
-  }
-  return sonuc;
 }
 
 function canlandirRengi(veri) {
@@ -84,8 +84,8 @@ function pikselle(c, en, boy, resim) {
   for (let y = 0, i = 0; y < h; y++)
     for (let x = 0; x < w; x++, i += 4) {
       const oynama = (BAYER[(y % 4) * 4 + (x % 4)] - 7.5) * 1.1;
-      const renk = palet[enYakin(palet, veri[i] + oynama, veri[i + 1] + oynama, veri[i + 2] + oynama)];
-      [veri[i], veri[i + 1], veri[i + 2]] = renk;
+      const istenen = [veri[i] + oynama, veri[i + 1] + oynama, veri[i + 2] + oynama];
+      [veri[i], veri[i + 1], veri[i + 2]] = palet[enYakin(palet, istenen)];
     }
   k.putImageData(goruntu, 0, 0);
   c.imageSmoothingEnabled = false;

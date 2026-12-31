@@ -1,12 +1,8 @@
 "use strict";
 
+const FLUX = "https://arkaplan.burak7227.workers.dev/";
 const Z_IMAGE = "https://tongyi-mai-z-image-turbo.hf.space/gradio_api/call/generate";
-const POLLINATIONS = "https://image.pollinations.ai/prompt/";
-const CLOUDFLARE = "";
 const MYMEMORY = "https://api.mymemory.translated.net/get";
-
-const POLLINATIONS_ALANI = 768 * 768;
-const POLLINATIONS_ALT_PAYI = 34;
 
 const Z_OLCULERI = {
   telefon: "864x2016 ( 9:21 )",
@@ -34,19 +30,6 @@ const STILLER = {
   masal: "layered paper cut storybook illustration, glowing backlit paper layers, magical fairy tale mood",
   minimal: "minimalist flat illustration, large simple shapes, soft grainy shading, few colors, lots of empty space",
   ebru: "traditional Turkish ebru paper marbling art, floating paint swirls and combed patterns on water, vivid pigments",
-};
-
-const KISA_STILLER = {
-  canli: "cinematic photo",
-  piksel: "pixel art game scene",
-  oyun: "isometric voxel game art",
-  tarihi: "antique ink drawing on old parchment",
-  doga: "beautiful nature landscape, cinematic photo",
-  uzay: "in outer space with planets and a nebula, sci-fi art",
-  neon: "neon cyberpunk city street at night, cinematic",
-  masal: "glowing paper cut storybook illustration",
-  minimal: "minimal flat illustration, large simple shapes",
-  ebru: "colorful marbled paper art, swirling paint",
 };
 
 const CANLILAR = new Set(
@@ -160,22 +143,6 @@ function istemKur(ingilizce, kategori) {
   );
 }
 
-const belirsiz = (ad) => (tekil(ad) !== ad ? ad : `${/^[aeiou]/.test(ad) ? "an" : "a"} ${ad}`);
-
-function kisaIstemKur(ingilizce, kategori) {
-  const konu = konuyuTemizle(ingilizce);
-  const karakter = karakteriBul(konu);
-  if (!karakter) return `${konu}, ${KISA_STILLER[kategori]}`;
-  const { ozne, canli } = karakter;
-  const gidilen = gidileniBul(konu);
-  const eylem = gidilen
-    ? `${gidilen.esya ? `${gidilen.esya} ` : ""}walking to ${belirsiz(gidilen.yer)}`
-    : karakter.eylem;
-  if (canli) return `${belirsiz(ozne)} ${eylem}, ${KISA_STILLER[kategori]}`;
-  const stil = kategori === "canli" ? "3d render" : KISA_STILLER[kategori];
-  return `${ozne} mascot, ${ozne} body with eyes and mouth, ${eylem}, ${stil}`;
-}
-
 function bekle(ms, isaret) {
   return new Promise((bitir, hata) => {
     const sayac = setTimeout(bitir, ms);
@@ -254,45 +221,37 @@ async function zImageCiz(istem, platform, tohum, isaret) {
 }
 
 async function fluxCiz(istem, platform, tohum, isaret) {
-  const yanit = await fetch(CLOUDFLARE, {
+  const yanit = await fetch(FLUX, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ istem, ...FLUX_OLCULERI[platform], tohum: tohum % 1000000 }),
-    signal: sureli(isaret, 60000),
+    signal: sureli(isaret, 30000),
   });
   if (!yanit.ok) throw new Error(`flux ${yanit.status}`);
   return yanit.blob();
 }
 
-async function pollinationsCiz(istem, { en, boy }, tohum, isaret, haber) {
-  const olcek = Math.sqrt(POLLINATIONS_ALANI / (en * boy));
-  const uzunBoy = Math.round(boy + POLLINATIONS_ALT_PAYI / olcek);
-  const sorgu = new URLSearchParams({ width: en, height: uzunBoy, seed: tohum % 1000000, safe: true });
-  for (let deneme = 0; deneme < 4; deneme++) {
-    const yanit = await fetch(POLLINATIONS + encodeURIComponent(istem) + "?" + sorgu, {
-      signal: sureli(isaret, 60000),
-    });
-    if (yanit.ok) return yanit.blob();
-    if (![402, 429, 503].includes(yanit.status)) throw new Error(`pollinations ${yanit.status}`);
-    const kalan = (Number(yanit.headers.get("Retry-After")) || 15) + 1;
-    haber("Sıra bekleniyor", kalan);
-    await bekle(kalan * 1000, isaret);
-    haber("Yedek yapay zekâ çiziyor");
-  }
-  throw new Error("pollinations dolu");
-}
-
-async function resmiAc(veri, altPay = 0) {
-  const resim = await createImageBitmap(veri);
-  return altPay ? createImageBitmap(resim, 0, 0, resim.width, resim.height - altPay) : resim;
-}
-
 const cizimler = new Map();
 const CIZIM_SINIRI = 12;
-const Z_DINLENME = 5 * 60 * 1000;
-let zUygunAn = 0;
 
-async function yapayZekaCiz({ metin, kategori, platform, sira, olcu, isaret, haber }) {
+const CIZENLER = [
+  { ad: "FLUX.2", ciz: fluxCiz },
+  { ad: "Z-Image Turbo", ciz: zImageCiz },
+];
+
+async function cizdir(istem, platform, tohum, isaret) {
+  for (const { ad, ciz } of CIZENLER) {
+    try {
+      return { cizen: ad, veri: await ciz(istem, platform, tohum, isaret) };
+    } catch (hata) {
+      if (isaret.aborted) throw hata;
+      console.warn(`${ad} çizemedi.`, hata);
+    }
+  }
+  throw new Error("hiçbir model çizemedi");
+}
+
+async function yapayZekaCiz({ metin, kategori, platform, sira, isaret, haber }) {
   const anahtarYap = (ekran) => [kucult(metin), kategori, ekran, sira].join("|");
   const anahtar = anahtarYap(platform);
   const eldeki = cizimler.get(anahtar) || (platform === "bilgisayar" && cizimler.get(anahtarYap("bilgisayar2k")));
@@ -304,39 +263,10 @@ async function yapayZekaCiz({ metin, kategori, platform, sira, olcu, isaret, hab
     if (isaret.aborted) throw hata;
     return sozluktenCevir(metin);
   });
-  const tohum = ozetle(anahtar);
 
-  let sonuc;
-  if (performance.now() >= zUygunAn) {
-    haber("Yapay zekâ çiziyor");
-    try {
-      const veri = await zImageCiz(istemKur(ingilizce, kategori), platform, tohum, isaret);
-      sonuc = { veri, cizen: "Z-Image Turbo" };
-    } catch (hata) {
-      if (isaret.aborted) throw hata;
-      console.warn("Z-Image çizemedi, yedek servise geçiliyor.", hata);
-      zUygunAn = performance.now() + Z_DINLENME;
-    }
-  }
-  if (!sonuc && CLOUDFLARE) {
-    haber("Yapay zekâ çiziyor");
-    try {
-      const veri = await fluxCiz(istemKur(ingilizce, kategori), platform, tohum, isaret);
-      sonuc = { veri, cizen: "FLUX.2" };
-    } catch (hata) {
-      if (isaret.aborted) throw hata;
-      console.warn("FLUX.2 çizemedi, yedek servise geçiliyor.", hata);
-    }
-  }
-  if (!sonuc) {
-    haber("Yedek yapay zekâ çiziyor");
-    sonuc = {
-      veri: await pollinationsCiz(kisaIstemKur(ingilizce, kategori), olcu, tohum, isaret, haber),
-      cizen: "Pollinations",
-      altPay: POLLINATIONS_ALT_PAYI,
-    };
-  }
-  sonuc.resim = await resmiAc(sonuc.veri, sonuc.altPay);
+  haber("Yapay zekâ çiziyor");
+  const sonuc = await cizdir(istemKur(ingilizce, kategori), platform, ozetle(anahtar), isaret);
+  sonuc.resim = await createImageBitmap(sonuc.veri);
   sonuc.ingilizce = ingilizce;
   cizimler.set(anahtar, sonuc);
   if (cizimler.size > CIZIM_SINIRI) cizimler.delete(cizimler.keys().next().value);

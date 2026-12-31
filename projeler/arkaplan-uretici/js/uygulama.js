@@ -118,19 +118,18 @@ function metniDenetle() {
 
 let uretimIptal = new AbortController();
 
-function yapayZekayaCizdir(tarif, ressam, sira, isaret) {
+function yapayZekayaCizdir(ressam, sira, isaret) {
   let basladi = false;
   return yapayZekaCiz({
     metin: durum.metin,
     kategori: ressam.kimlik,
     platform: durum.platform,
-    olcu: tarif.olcu,
     sira,
     isaret,
-    haber(yazi, kalanSaniye) {
+    haber(yazi) {
       if (!basladi) beklemeyiBaslat(durum.metin);
       basladi = true;
-      beklemeyiYaz(yazi, kalanSaniye);
+      beklemeyiYaz(yazi);
     },
   });
 }
@@ -188,7 +187,7 @@ async function uret(sira = 1) {
     let ulasilamadi = false;
     if (secilen("yontem") === "yapayzeka" && !fotografYeter) {
       try {
-        cizim = await yapayZekayaCizdir(tarif, ressam, sira, isaret);
+        cizim = await yapayZekayaCizdir(ressam, sira, isaret);
       } catch (hata) {
         if (isaret.aborted) return;
         console.error(hata);
@@ -348,9 +347,9 @@ function satirYap(guclu, yazi) {
 function cizimiAnlat({ cizen, ingilizce }) {
   bul(".anlasilan h2").textContent = "Yapay zekâya ne anlattım?";
   bul(".kelime-listesi").replaceChildren(satirYap(durum.metin, ingilizce));
-  bul(".notlar").replaceChildren();
-  if (cizen === "Pollinations") return;
-  bul(".notlar").append(satirYap("", `Resmi ${cizen} modeli çizdi. Beğenmezsen “Başka bir tane” de, yeniden çizsin.`));
+  bul(".notlar").replaceChildren(
+    satirYap("", `Resmi ${cizen} modeli çizdi. Beğenmezsen “Başka bir tane” de, yeniden çizsin.`),
+  );
 }
 
 function anlasilanlariYaz(tarif, ressam, { cizim, ulasilamadi, fotografYeter }) {
