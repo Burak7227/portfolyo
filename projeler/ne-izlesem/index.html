@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="tr" data-tema="acik">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ne İzlesem? | Film ve dizi önerici</title>
+    <meta
+      name="description"
+      content="Yazdığın kelimelere ya da seçtiğin kategorilere göre film ve dizi öneren sayfa. Her öneride kısa özet, süre ve oyuncular var."
+    />
+    <link rel="icon" href="ikon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/filmler.js"></script>
+    <script src="js/sozluk.js"></script>
+    <script src="js/oneri.js"></script>
+    <script src="js/kapak.js"></script>
+    <script src="js/uygulama.js"></script>
+  </head>
+  <body>
+    <a class="atla" href="#oneriler">Önerilere geç</a>
+
+    <header class="ust">
+      <div class="kap ust-ic">
+        <a class="geri" href="../../projects.html">
+          <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7" /></svg>
+          Portfolyoya dön
+        </a>
+        <a class="liste-baglantisi" href="#liste">İzleyeceklerim <span class="liste-sayisi">0</span></a>
+      </div>
+    </header>
+
+    <main>
+      <section class="salon">
+        <div class="huzme" aria-hidden="true"></div>
+        <div class="kap salon-ic">
+          <div class="arama">
+            <h1>Ne İzlesem?</h1>
+            <p class="giris">
+              Birkaç kelime yaz ya da kategori seç; film ve dizileri özeti, süresi ve oyuncularıyla önüne sereyim.
+            </p>
+
+            <form id="arama-formu" role="search">
+              <label for="kelimeler">Canın ne çekiyor?</label>
+              <div class="arama-satiri">
+                <input
+                  id="kelimeler"
+                  type="search"
+                  maxlength="120"
+                  autocomplete="off"
+                  spellcheck="false"
+                  placeholder="tür, konu, oyuncu"
+                />
+                <button class="dugme oner" type="submit"><span>Öner</span></button>
+              </div>
+            </form>
+
+            <div class="ornekler">
+              <span id="ornek-baslik">Örnek:</span>
+              <ul aria-labelledby="ornek-baslik">
+                <li><button type="button">uzayda geçen duygusal film</button></li>
+                <li><button type="button">kısa komedi dizisi</button></li>
+                <li><button type="button">zaman yolculuğu</button></li>
+                <li><button type="button">90'lar suç</button></li>
+                <li><button type="button">Al Pacino</button></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="serit" aria-hidden="true">
+            <div class="kareler">
+              <div class="kare kare-kapak"></div>
+              <div class="kare geri-sayim">
+                <svg viewBox="0 0 240 180">
+                  <circle class="supurge" cx="120" cy="90" r="80" pathLength="1" />
+                  <path d="M0 90h56M184 90h56M120 0v26M120 154v26" />
+                  <circle cx="120" cy="90" r="76" />
+                  <circle cx="120" cy="90" r="64" />
+                </svg>
+                <strong class="uyan-sayisi">160</strong>
+              </div>
+              <div class="kare kare-kapak"></div>
+            </div>
+          </div>
+        </div>
+
+        <svg class="koltuklar" aria-hidden="true">
+          <defs>
+            <g id="koltuk">
+              <path d="M9 104V24q0-14 14-14h50q14 0 14 14v80Z" />
+              <path class="dikis" d="M20 44h56" />
+            </g>
+            <pattern id="on-sira" width="96" height="100" patternUnits="userSpaceOnUse">
+              <use href="#koltuk" />
+              <path d="M-4 58h8v46h-8zM92 58h8v46h-8z" />
+            </pattern>
+            <pattern id="arka-sira" x="48" width="96" height="100" patternUnits="userSpaceOnUse">
+              <use href="#koltuk" />
+            </pattern>
+          </defs>
+          <g class="arka-sira"><rect width="100%" height="100" fill="url(#arka-sira)" /></g>
+          <svg y="34">
+            <rect width="100%" height="100" fill="url(#on-sira)" />
+            <use class="senin-koltugun" href="#koltuk" x="192" />
+          </svg>
+        </svg>
+      </section>
+
+      <section class="kap suzgec" aria-label="Süzgeç">
+        <fieldset class="bicimler">
+          <legend>Film mi, dizi mi?</legend>
+          <div class="bicim-satiri">
+            <label><input type="radio" name="bicim" value="hepsi" checked /><span>Hepsi</span></label>
+            <label><input type="radio" name="bicim" value="film" /><span>Film</span></label>
+            <label><input type="radio" name="bicim" value="dizi" /><span>Dizi</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="kategoriler">
+          <legend>Kategoriler <small>Birden çok seçebilirsin</small></legend>
+          <ul id="kategori-listesi"></ul>
+        </fieldset>
+
+        <div class="suzgec-dugmeler">
+          <button class="dugme surpriz" type="button">
+            <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 11h18v10H3zM3 15h18" />
+              <path class="klaket-kol" d="M3 11 2 7l18-4 1 4L3 11M8 5.7l2.5 3.5M14 4.4l2.5 3.5" />
+            </svg>
+            Bana sürpriz yap
+          </button>
+          <button class="temizle" type="button" hidden>Seçimleri temizle</button>
+        </div>
+      </section>
+
+      <section class="kap oneriler" id="oneriler" tabindex="-1" aria-labelledby="oneriler-baslik">
+        <h2 id="oneriler-baslik">Öneriler</h2>
+        <div class="durum" role="status" aria-live="polite">
+          <p class="durum-ana"></p>
+          <p class="durum-ek"></p>
+        </div>
+        <ul class="oneri-dugmeleri" aria-label="Deneyebileceğin aramalar" hidden></ul>
+
+        <ul class="kartlar" id="tam-liste"></ul>
+
+        <div id="yakin-bolum" hidden>
+          <h3 class="ara-baslik"></h3>
+          <ul class="kartlar" id="yakin-liste"></ul>
+        </div>
+
+        <div class="devam-satiri">
+          <button class="dugme devam" type="button" hidden>
+            <span>Başka öneriler</span>
+            <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7" /></svg>
+          </button>
+          <p class="liste-bitti" role="status"></p>
+        </div>
+      </section>
+
+      <section class="kap liste" id="liste" tabindex="-1" aria-labelledby="liste-baslik">
+        <h2 id="liste-baslik">İzleyeceklerim</h2>
+        <p class="liste-bos">
+          Henüz bir şey eklemedin. Beğendiğin önerinin altındaki “Listeme ekle” düğmesine bas; listen bu tarayıcıda
+          saklanır.
+        </p>
+        <ul id="kayitlar"></ul>
+      </section>
+    </main>
+
+    <footer class="alt">
+      <p class="kap">
+        Listede 105 film ve 55 dizi var. Yıl, süre ve oyuncu bilgileri Aralık 2026'da Vikipedi ve Vikiveri ile
+        karşılaştırıldı. Kapaklar gerçek afiş değildir, hepsini sayfa kendisi çizer.
+      </p>
+    </footer>
+
+    <button class="tema-dugme" type="button" aria-label="Koyu temaya geç">
+      <svg class="ikon ikon-gunes" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="4.5" />
+        <path
+          d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"
+        />
+      </svg>
+      <svg class="ikon ikon-ay" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4 7 7 0 0 0 20 14.5z" />
+      </svg>
+    </button>
+
+    <template id="kart-kalibi">
+      <li class="kart">
+        <article>
+          <div class="kapak" aria-hidden="true"></div>
+          <div class="kart-bas">
+            <h3 tabindex="-1"></h3>
+            <p class="ozgun"></p>
+            <p class="kart-turler"></p>
+          </div>
+          <div class="kart-yazi">
+            <p class="ozet"></p>
+            <dl>
+              <div class="oyuncular">
+                <dt></dt>
+                <dd></dd>
+              </div>
+              <div class="yapan">
+                <dt></dt>
+                <dd></dd>
+              </div>
+            </dl>
+            <p class="neden"><strong></strong> <span></span></p>
+            <p class="uymayan"><strong>Uymayan:</strong> <span></span></p>
+          </div>
+          <div class="kocan">
+            <p class="kocan-bilgi"><span>Yıl</span> <strong class="yil"></strong></p>
+            <p class="kocan-bilgi"><span>Süre</span> <strong class="sure"></strong></p>
+            <button class="ekle" type="button">
+              <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true">
+                <path class="arti" d="M12 5v14M5 12h14" />
+                <path class="onay" d="m5 13 4.5 4.5L19 7" />
+              </svg>
+              <span></span>
+            </button>
+          </div>
+        </article>
+      </li>
+    </template>
+
+    <template id="kategori-kalibi">
+      <li>
+        <label><input type="checkbox" /><span></span></label>
+      </li>
+    </template>
+
+    <template id="kayit-kalibi">
+      <li>
+        <div class="kapak" aria-hidden="true"></div>
+        <p><strong></strong> <span></span></p>
+        <button class="cikar" type="button">Çıkar</button>
+      </li>
+    </template>
+  </body>
+</html>

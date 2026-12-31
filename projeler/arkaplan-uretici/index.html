@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="tr" data-tema="acik">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Arka Plan Üretici | Kelimeden duvar kâğıdı</title>
+    <meta
+      name="description"
+      content="Yazdığın kelimelerden telefon, tablet ve bilgisayar için on ayrı türde arka plan çizen sayfa."
+    />
+    <link rel="icon" href="ikon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/tema.js"></script>
+  </head>
+  <body>
+    <a class="atla" href="#kelimeler">Kelime kutusuna geç</a>
+
+    <header class="kap ust">
+      <a class="geri" href="../../projects.html">
+        <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7" /></svg>
+        Portfolyoya dön
+      </a>
+    </header>
+
+    <main class="kap">
+      <div class="baslik">
+        <h1>Arka Plan Üretici</h1>
+        <p class="giris">Birkaç kelime yaz, cihazını ve türünü seç. Arka planı tarayıcın sıfırdan çizsin.</p>
+      </div>
+
+      <div class="duzen">
+        <form id="uretim-formu" class="panel ayarlar" novalidate>
+          <div class="alan">
+            <div class="alan-ust">
+              <label for="kelimeler">Ne çizelim?</label>
+              <span class="sayac" aria-hidden="true">0/60</span>
+            </div>
+            <div class="kelime-satiri">
+              <input
+                id="kelimeler"
+                type="text"
+                maxlength="60"
+                value="deniz gün batımı"
+                autocomplete="off"
+                spellcheck="false"
+                enterkeyhint="go"
+                aria-describedby="kelime-uyari"
+              />
+              <button class="dugme dugme-uret" type="submit">
+                <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m4 20 11-11M13 5l6 6M17 3l4 4-3 3-4-4zM5 4v4M3 6h4" />
+                </svg>
+                Üret
+              </button>
+            </div>
+            <p id="kelime-uyari" class="uyari" role="alert"></p>
+            <ul class="ornekler" aria-label="Örnek kelimeler">
+              <li><button type="button">İstanbul yağmur</button></li>
+              <li><button type="button">orman gece ateş</button></li>
+              <li><button type="button">kale ejderha</button></li>
+              <li><button type="button">çöl deve</button></li>
+              <li><button type="button">mor dağ kurt</button></li>
+            </ul>
+          </div>
+
+          <fieldset class="alan">
+            <legend>Hangi ekran için?</legend>
+            <div class="platformlar">
+              <label class="secenek">
+                <input type="radio" name="platform" value="telefon" />
+                <span class="secenek-ic">
+                  <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M7 2h10v20H7zM11 18.5h2" />
+                  </svg>
+                  <span>Telefon <small>1080 x 2400</small></span>
+                </span>
+              </label>
+              <label class="secenek">
+                <input type="radio" name="platform" value="tablet" />
+                <span class="secenek-ic">
+                  <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 2h16v20H4zM11 18.5h2" />
+                  </svg>
+                  <span>Tablet <small>2048 x 2732</small></span>
+                </span>
+              </label>
+              <label class="secenek">
+                <input type="radio" name="platform" value="bilgisayar" checked />
+                <span class="secenek-ic">
+                  <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M2 4h20v13H2zM8 21h8M12 17v4" />
+                  </svg>
+                  <span>Bilgisayar <small>1920 x 1080</small></span>
+                </span>
+              </label>
+              <label class="secenek">
+                <input type="radio" name="platform" value="bilgisayar2k" />
+                <span class="secenek-ic">
+                  <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M2 4h20v13H2zM8 21h8M12 17v4" />
+                  </svg>
+                  <span>Bilgisayar 2K <small>2560 x 1440</small></span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="alan">
+            <legend>Hangi türde?</legend>
+            <div class="kategoriler"></div>
+            <p class="kategori-aciklama"></p>
+          </fieldset>
+        </form>
+
+        <section class="sonuc" aria-label="Üretilen arka plan">
+          <div class="sahne" aria-busy="false">
+            <div class="cihaz" data-cihaz="bilgisayar">
+              <div class="ekran">
+                <canvas id="onizleme" role="img" aria-label="Arka plan önizlemesi"></canvas>
+                <canvas id="canli-onizleme" role="img" aria-label="Hareketli arka plan önizlemesi" hidden></canvas>
+              </div>
+            </div>
+            <p class="hazirlaniyor" aria-hidden="true">Hazırlanıyor...</p>
+          </div>
+
+          <div class="alt-cubuk">
+            <div class="dugmeler">
+              <button id="baska" class="dugme dugme-baska" type="button">
+                <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20 11a8 8 0 1 0-2.3 6.6M20 4v7h-7" />
+                </svg>
+                Başka bir tane
+              </button>
+              <button id="indir" class="dugme dugme-indir" type="button">
+                <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path class="ok" d="M12 3v12m-5-5 5 5 5-5" />
+                  <path d="M4 20h16" />
+                </svg>
+                İndir (PNG)
+              </button>
+              <button id="oynat" class="dugme dugme-sade" type="button" hidden>Durdur</button>
+              <button id="video" class="dugme dugme-sade" type="button" hidden>Videoyu indir</button>
+            </div>
+            <div class="video-durumu" hidden>
+              <label for="video-cubugu">Video kaydediliyor</label>
+              <progress id="video-cubugu" max="100" value="0"></progress>
+              <span class="video-kalan"></span>
+              <button id="video-iptal" class="dugme dugme-sade" type="button">Vazgeç</button>
+            </div>
+            <p class="video-not" hidden></p>
+          </div>
+
+          <div class="anlasilan">
+            <h2>Kelimelerinden ne anladım?</h2>
+            <ul class="kelime-listesi"></ul>
+            <ul class="notlar"></ul>
+          </div>
+          <p class="durum" role="status"></p>
+        </section>
+      </div>
+    </main>
+
+    <footer class="kap alt">
+      <p>Resimler bu sayfanın içinde çizilir. Yazdıkların hiçbir yere gönderilmez.</p>
+    </footer>
+
+    <button class="tema-dugme" type="button" aria-label="Koyu temaya geç">
+      <svg class="ikon ikon-gunes" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="4.5" />
+        <path
+          d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"
+        />
+      </svg>
+      <svg class="ikon ikon-ay" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4 7 7 0 0 0 20 14.5z" />
+      </svg>
+    </button>
+
+    <script src="js/araclar.js"></script>
+    <script src="js/sozluk.js"></script>
+    <script src="js/suzgec-listesi.js"></script>
+    <script src="js/suzgec.js"></script>
+    <script src="js/tarif.js"></script>
+    <script src="js/siluetler.js"></script>
+    <script src="js/ressamlar/ortak.js"></script>
+    <script src="js/ressamlar/canli.js"></script>
+    <script src="js/ressamlar/piksel.js"></script>
+    <script src="js/ressamlar/oyun.js"></script>
+    <script src="js/ressamlar/tarihi.js"></script>
+    <script src="js/ressamlar/doga.js"></script>
+    <script src="js/ressamlar/uzay.js"></script>
+    <script src="js/ressamlar/neon.js"></script>
+    <script src="js/ressamlar/masal.js"></script>
+    <script src="js/ressamlar/minimal.js"></script>
+    <script src="js/ressamlar/ebru.js"></script>
+    <script src="js/video.js"></script>
+    <script src="js/uygulama.js"></script>
+  </body>
+</html>

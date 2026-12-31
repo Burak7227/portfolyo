@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 840">
+<path fill="#2342c9" d="M0 0h1080v840H0z"/>
+<path fill="none" stroke="#fff" stroke-opacity=".13" stroke-width="2" d="M120 0V840M240 0V840M360 0V840M480 0V840M600 0V840M720 0V840M840 0V840M960 0V840M0 120H1080M0 240H1080M0 360H1080M0 480H1080M0 600H1080M0 720H1080"/>
+<circle cx="716" cy="330" r="258" fill="#e5402a"/>
+<path fill="#f7c62f" fill-opacity=".28" d="M196 306 60 652h400L330 306z"/>
+<path fill="#f7c62f" d="M0 652h1080v188H0z"/>
+<path fill="#15130d" d="M0 638h1080v28H0zM150 666h34v174h-34zM896 666h34v174h-34z"/>
+<path fill="#fff" stroke="#15130d" stroke-width="8" d="M640 666h256v70H640z"/><path fill="#e5402a" stroke="#15130d" stroke-width="8" d="M640 736h256v70H640z"/><path fill="#15130d" d="M738 694h60v14h-60zM738 764h60v14h-60z"/>
+<path fill="none" stroke="#15130d" stroke-width="14" stroke-linejoin="round" d="M120 632V396L232 268"/>
+<circle cx="120" cy="396" r="17" fill="#f7c62f" stroke="#15130d" stroke-width="10"/>
+<path fill="#15130d" d="M60 638a60 60 0 0 1 120 0z"/>
+<path fill="#f7c62f" stroke="#15130d" stroke-width="10" stroke-linejoin="round" d="M182 306a81 81 0 0 1 162 0z"/>
+<path fill="#15130d" d="M400 232h430v312H400zM586 544h58v72h-58zM516 612h198v26H516z"/><path fill="#26231a" d="M420 252h390v272H420z"/>
+<path fill="#f7c62f" d="M452 297h90v11h-90z"/><path fill="#fff" d="M556 297h150v11h-150z"/><path fill="#7c93ff" d="M482 324h120v11h-120z"/><path fill="#ff6a52" d="M616 324h70v11h-70z"/><path fill="#fff" d="M512 351h170v11h-170z"/><path fill="#f7c62f" d="M696 351h60v11h-60z"/><path fill="#7c93ff" d="M512 378h110v11h-110z"/><path fill="#fff" d="M482 405h40v11h-40z"/><path fill="#ff6a52" d="M452 432h130v11h-130z"/><path fill="#fff" d="M452 459h60v11h-60z"/>
+<path fill="#fff" stroke="#15130d" stroke-width="8" d="M868 566h64v68h-64z"/><path fill="none" stroke="#15130d" stroke-width="8" d="M932 580h16a10 10 0 0 1 10 10v14a10 10 0 0 1-10 10h-16"/>
+<path fill="#f7c62f" stroke="#15130d" stroke-width="8" d="M260 594h150v44H260z"/><path fill="#fff" stroke="#15130d" stroke-width="8" d="M276 556h126v38H276z"/><path fill="#e5402a" stroke="#15130d" stroke-width="8" d="M264 522h118v34H264z"/>
+</svg>

@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="tr" data-tema="acik">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>İletişim | Burak Biçici</title>
+    <meta name="description" content="Burak Biçici ile iletişim: iletişim formu, e-posta ve GitHub." />
+    <link rel="icon" href="images/ikon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/script.js"></script>
+  </head>
+  <body>
+    <a class="atla" href="#icerik">İçeriğe geç</a>
+
+    <div class="zemin" aria-hidden="true">
+      <span class="nisan nisan-yatay"></span><span class="nisan nisan-dikey"></span>
+    </div>
+
+    <header class="ust">
+      <div class="kap ust-ic">
+        <a class="marka" href="index.html">
+          <svg class="logo" viewBox="5 3 53 58" aria-hidden="true">
+            <mask id="logo-ust" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+              <path fill="#fff" d="M0 0h64v64H0z" />
+              <path
+                fill="none"
+                stroke="#000"
+                stroke-width="10"
+                d="M25 0v41a14 14 0 0 0 1.5 6.5M25 41a14 14 0 0 1 14-14"
+              />
+            </mask>
+            <mask id="logo-alt" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+              <path fill="#fff" d="M0 0h64v64H0z" />
+              <path fill="none" stroke="#000" stroke-width="10" d="M35.87 48.42A14 14 0 0 1 22.54 54.92" />
+            </mask>
+            <path pathLength="1" mask="url(#logo-ust)" d="M10 6v35a14 14 0 1 0 28 0a14 14 0 1 0-28 0" />
+            <path pathLength="1" mask="url(#logo-alt)" d="M25 6v35a14 14 0 1 0 28 0a14 14 0 1 0-28 0" />
+          </svg>
+          Burak Biçici</a
+        >
+        <button class="menu-dugme" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="menu">
+          <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true">
+            <path class="cizgi-ust" d="M4 6h16" />
+            <path class="cizgi-orta" d="M4 12h16" />
+            <path class="cizgi-alt" d="M4 18h16" />
+          </svg>
+        </button>
+        <nav id="menu" class="menu" aria-label="Ana menü">
+          <ul>
+            <li>
+              <a href="index.html"
+                ><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5.5 10.5v9h13v-9M10 19.5v-5h4v5" />
+                  <path class="ev-cati" d="M3 11.5 12 4l9 7.5" /></svg
+                >Ana Sayfa</a
+              >
+            </li>
+            <li>
+              <a href="about.html"
+                ><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle class="kisi-bas" cx="12" cy="8" r="4" />
+                  <path d="M4.5 20c.8-4 3.8-6 7.5-6s6.7 2 7.5 6" /></svg
+                >Hakkımda</a
+              >
+            </li>
+            <li>
+              <a href="projects.html"
+                ><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path class="kat-ust" d="m12 3 9 4.5-9 4.5-9-4.5z" />
+                  <path d="m3 12 9 4.5 9-4.5" />
+                  <path class="kat-alt" d="m3 16.5 9 4.5 9-4.5" /></svg
+                >Projelerim</a
+              >
+            </li>
+            <li class="secili">
+              <a href="contact.html" aria-current="page"
+                ><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 7h18v12H3z" />
+                  <path class="zarf-kapak" d="m3 7 9 7 9-7" /></svg
+                >İletişim</a
+              >
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="icerik">
+      <section class="kap bolum">
+        <h1>İletişim</h1>
+        <p class="giris">Bir sorun, önerin ya da birlikte yapmak istediğin bir proje varsa yaz.</p>
+
+        <div class="iletisim">
+          <form id="iletisim-formu" class="form" novalidate>
+            <div class="alan">
+              <label for="ad">Ad soyad</label>
+              <input id="ad" name="ad" type="text" autocomplete="name" aria-describedby="ad-hata" required />
+              <p id="ad-hata" class="hata"></p>
+            </div>
+            <div class="alan">
+              <label for="eposta">E-posta</label>
+              <input
+                id="eposta"
+                name="eposta"
+                type="email"
+                autocomplete="email"
+                aria-describedby="eposta-hata"
+                required
+              />
+              <p id="eposta-hata" class="hata"></p>
+            </div>
+            <div class="alan">
+              <label for="konu">Konu</label>
+              <input id="konu" name="konu" type="text" aria-describedby="konu-hata" required />
+              <p id="konu-hata" class="hata"></p>
+            </div>
+            <div class="alan">
+              <label for="mesaj">Mesaj</label>
+              <textarea id="mesaj" name="mesaj" rows="6" aria-describedby="mesaj-hata" required></textarea>
+              <p id="mesaj-hata" class="hata"></p>
+            </div>
+            <button class="dugme dugme-ucan" type="submit">
+              Mesajı gönder<svg class="ikon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 3 10 14M21 3l-7 18-4-7-7-4z" />
+              </svg>
+            </button>
+            <p id="form-sonuc" class="sonuc" role="status"></p>
+          </form>
+
+          <aside class="bilgiler">
+            <h2>Diğer yollar</h2>
+            <dl>
+              <div>
+                <dt>E-posta</dt>
+                <dd>
+                  <a class="baglanti" href="mailto:25020511244@student.batman.edu.tr"
+                    >25020511244@student.batman.edu.tr</a
+                  >
+                </dd>
+              </div>
+              <div>
+                <dt>GitHub</dt>
+                <dd><a class="baglanti" href="https://github.com/Burak7227">GitHub hesabım</a></dd>
+              </div>
+              <div>
+                <dt>Konum</dt>
+                <dd>Batman, Türkiye</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="alt">
+      <svg class="kopru" viewBox="0 88 1600 304" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <clipPath id="aciklik"><path d="M622 392V344Q640 262 800 196Q960 262 978 344V392Z" /></clipPath>
+        <g clip-path="url(#aciklik)"><circle class="kopru-gunes" cx="800" cy="306" r="82" /></g>
+        <g class="cizilen">
+          <path
+            class="kopru-yol"
+            pathLength="1"
+            d="M0 300H210L300 262L560 196Q800 96 1040 196L1300 262L1390 300H1600"
+          />
+          <path
+            class="kopru-yol"
+            pathLength="1"
+            d="M0 316H214L306 278L566 212Q800 112 1034 212L1294 278L1386 316H1600"
+          />
+          <path class="kopru-kemer" pathLength="1" d="M600 392V340Q620 246 800 173Q980 246 1000 340V392" />
+          <path class="kopru-kemer" pathLength="1" d="M622 392V344Q640 262 800 196Q960 262 978 344V392" />
+          <path class="kopru-goz" pathLength="1" d="M420 392V338Q424 296 462 276Q500 296 504 338V392" />
+          <path class="kopru-goz" pathLength="1" d="M1096 392V338Q1100 296 1138 276Q1176 296 1180 338V392" />
+          <path class="kopru-goz" pathLength="1" d="M300 392V352Q304 330 326 320Q348 330 352 352V392" />
+          <path class="kopru-goz" pathLength="1" d="M1248 392V352Q1252 330 1274 320Q1296 330 1300 352V392" />
+          <path
+            class="kopru-ayak"
+            pathLength="1"
+            d="M556 392L574 330V262L566 212M1044 392L1026 330V262L1034 212M530 392H630M970 392H1070"
+          />
+        </g>
+      </svg>
+      <div class="alt-serit">
+        <div class="kap alt-ic">
+          <p>&copy; <span class="yil">2026</span> Burak Biçici</p>
+        </div>
+      </div>
+    </footer>
+
+    <button class="tema-dugme" type="button" aria-label="Koyu temaya geç">
+      <span class="tema-dugme-ic">
+        <svg class="ikon ikon-gunes" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.5" />
+          <path
+            d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"
+          />
+        </svg>
+        <svg class="ikon ikon-ay" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4 7 7 0 0 0 20 14.5z" />
+        </svg>
+      </span>
+    </button>
+  </body>
+</html>
