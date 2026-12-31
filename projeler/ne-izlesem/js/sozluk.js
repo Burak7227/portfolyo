@@ -79,7 +79,6 @@ const TEMALAR = {
   Osmanlı: ["padişah", "sultan", "fatih"],
   "Orta Çağ": ["şövalye", "kılıç"],
   "Antik Roma": ["roma", "gladyatör", "arena"],
-  "taş devri": ["mağara adamı", "ilkel"],
   kraliyet: ["kral", "kraliçe", "prens", "prenses", "taht", "saray", "imparator"],
   "ıssız ada": ["ada"],
   deniz: ["okyanus", "gemi", "su altı", "denizci"],
@@ -93,7 +92,6 @@ const TEMALAR = {
   Ankara: [],
 
   hayvanlar: ["hayvan", "vahşi yaşam", "balık", "aslan", "penguen", "ahtapot"],
-  kedi: [],
   "köpek balığı": ["köpekbalığı"],
 
   arkadaşlık: ["arkadaş", "dostluk", "dost", "kanka"],
@@ -122,7 +120,6 @@ const TEMALAR = {
   siyaset: ["politika", "politik", "siyasi", "darbe"],
   spor: ["sporcu", "şampiyon", "antrenman"],
   boks: ["boksör"],
-  futbol: ["futbolcu", "maç"],
   dağcılık: ["dağ", "tırmanış", "dağcı"],
   havacılık: ["uçak", "savaş uçağı", "pilot"],
   araba: ["otomobil", "yarış", "araba yarışı"],
@@ -131,7 +128,6 @@ const TEMALAR = {
   müzik: ["müzikal", "şarkı", "şarkıcı", "müzisyen", "caz", "konser"],
   dans: ["dansçı"],
   şiir: ["şair"],
-  edebiyat: ["yazar"],
   sanat: ["sanatçı", "oyuncu", "tiyatro"],
   televizyon: [],
   matematik: ["matematikçi", "dahi"],
@@ -154,7 +150,6 @@ const TEMALAR = {
   "kitap uyarlaması": ["kitap", "roman", "romandan uyarlama", "uyarlama"],
   "çizgi roman": ["manga"],
   anime: ["japon"],
-  Yeşilçam: ["eski türk film"],
 
   duygusal: ["ağlatan", "ağlamak", "ağlamalık", "ağlatacak", "hüzünlü", "hüzün", "dokunaklı", "acıklı", "duygu"],
   "iç ısıtan": ["iç açıcı", "hafif", "sıcacık", "samimi", "tatlı", "iyi hissettiren", "mutlu", "mutlu son", "keyifli"],

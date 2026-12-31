@@ -150,7 +150,7 @@ function yazimHatasiBul(kelimeler, i, enAzAdet) {
     parca += kelimeler[i + adet - 1];
     if (adet < enAzAdet) continue;
     for (const kayit of ARAMA_SOZLUGU.values()) {
-      const enAz = adet > 1 ? 8 : 5;
+      const enAz = adet > 1 ? 8 : kayit.sira === 1 ? 6 : 5;
       if (parca.length < 5 || kayit.kok.length < enAz || kayit.kok[0] !== parca[0]) continue;
       const fark = ekliHarfFarki(parca, kayit.kok);
       const sinir = kayit.kok.length >= 8 ? 2 : 1;

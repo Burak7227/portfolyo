@@ -151,8 +151,11 @@ function anaDurumuYaz(istek) {
     return "Perde hazır. Yukarıya aklındakini yaz ya da bir kategori seç, öneriler burada sıralansın.";
   }
   if (sira.length === 0) {
-    return bilinmeyen.length > 0
-      ? `${bilinmeyen.map(tirnakla).join(", ")} için bir şey bulamadım. Bunlardan birini deneyebilirsin:`
+    if (bilinmeyen.length > 0) {
+      return `${bilinmeyen.map(tirnakla).join(", ")} için bir şey bulamadım. Bunlardan birini deneyebilirsin:`;
+    }
+    return sonuc.olcutler.length > 0
+      ? "Listede buna uyan bir yapım yok. Bunlardan birini deneyebilirsin:"
       : "Yazdığından ne istediğini çıkaramadım. Tür, konu, oyuncu ya da yıl yazabilirsin. Örneğin:";
   }
   if (yapim && tam.length > 0) return `${yapim.ad} listede var. ${yakin.length > 0 ? "Benzerlerini de ekledim." : ""}`;
@@ -197,7 +200,7 @@ function istegiOku() {
 
 function seridiOynat(istek) {
   sec(".uyan-sayisi").textContent = istekBosMu(istek) ? YAPIMLAR.length : sonuc.tam.length;
-  const kareler = sira.length > 1 ? sira.map((oneri) => oneri.yapim) : YAPIMLAR.slice(16);
+  const kareler = sira.length > 1 ? sira.map((oneri) => oneri.yapim) : YAPIMLAR.slice(13);
   hepsiniSec(".kare-kapak").forEach((kare, i) => kapagiDoldur(kare, kareler[i], false));
 
   oynat(sec(".kareler"), [{ transform: "var(--kare-ilerle)" }, { transform: "none" }], { duration: 520 });

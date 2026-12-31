@@ -789,7 +789,6 @@ const TEMA_DESENI = {
   "Antik Roma": ["sicak", "kemer"],
   kraliyet: ["gece", "kemer"],
   "Orta Çağ": ["toprak", "kemer"],
-  Yeşilçam: ["neseli", "serit"],
   televizyon: ["neseli", "serit"],
   yolculuk: ["sicak", "patika"],
   dans: ["sicak", "kesisim"],
@@ -823,7 +822,6 @@ const TUR_DESENI = {
 
 function desenSec(yapim) {
   const tema = yapim.temalar.slice(0, 2).find((ad) => TEMA_DESENI[ad]);
-  if (yapim.temalar.includes("Yeşilçam")) return TEMA_DESENI["Yeşilçam"];
   return tema ? TEMA_DESENI[tema] : TUR_DESENI[yapim.turler[0]];
 }
 
