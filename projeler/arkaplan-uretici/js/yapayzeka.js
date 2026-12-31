@@ -4,6 +4,9 @@ const Z_IMAGE = "https://tongyi-mai-z-image-turbo.hf.space/gradio_api/call/gener
 const POLLINATIONS = "https://image.pollinations.ai/prompt/";
 const MYMEMORY = "https://api.mymemory.translated.net/get";
 
+const POLLINATIONS_ALANI = 768 * 768;
+const POLLINATIONS_ALT_PAYI = 34;
+
 const Z_OLCULERI = {
   telefon: "864x2016 ( 9:21 )",
   tablet: "1296x1728 ( 3:4 )",
@@ -193,7 +196,9 @@ async function zImageCiz(istem, platform, tohum, isaret) {
 }
 
 async function pollinationsCiz(istem, { en, boy }, tohum, isaret, haber) {
-  const sorgu = new URLSearchParams({ width: en, height: boy, seed: tohum % 1000000, safe: true });
+  const olcek = Math.sqrt(POLLINATIONS_ALANI / (en * boy));
+  const uzunBoy = Math.round(boy + POLLINATIONS_ALT_PAYI / olcek);
+  const sorgu = new URLSearchParams({ width: en, height: uzunBoy, seed: tohum % 1000000, safe: true });
   for (let deneme = 0; deneme < 4; deneme++) {
     const yanit = await fetch(POLLINATIONS + encodeURIComponent(istem) + "?" + sorgu, {
       signal: sureli(isaret, 60000),
@@ -206,6 +211,11 @@ async function pollinationsCiz(istem, { en, boy }, tohum, isaret, haber) {
     haber("Yedek yapay zekâ çiziyor");
   }
   throw new Error("pollinations dolu");
+}
+
+async function resmiAc(veri, altPay = 0) {
+  const resim = await createImageBitmap(veri);
+  return altPay ? createImageBitmap(resim, 0, 0, resim.width, resim.height - altPay) : resim;
 }
 
 const cizimler = new Map();
@@ -244,9 +254,10 @@ async function yapayZekaCiz({ metin, kategori, platform, sira, olcu, isaret, hab
     sonuc = {
       veri: await pollinationsCiz(kisaIstemKur(ingilizce, kategori), olcu, tohum, isaret, haber),
       cizen: "Pollinations",
+      altPay: POLLINATIONS_ALT_PAYI,
     };
   }
-  sonuc.resim = await createImageBitmap(sonuc.veri);
+  sonuc.resim = await resmiAc(sonuc.veri, sonuc.altPay);
   sonuc.ingilizce = ingilizce;
   cizimler.set(anahtar, sonuc);
   if (cizimler.size > CIZIM_SINIRI) cizimler.delete(cizimler.keys().next().value);

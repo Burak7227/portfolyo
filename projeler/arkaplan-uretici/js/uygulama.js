@@ -353,11 +353,9 @@ function satirYap(guclu, yazi) {
 function cizimiAnlat({ cizen, ingilizce }) {
   bul(".anlasilan h2").textContent = "Yapay zekâya ne anlattım?";
   bul(".kelime-listesi").replaceChildren(satirYap(durum.metin, ingilizce));
-  const not =
-    cizen === "Pollinations"
-      ? "Z-Image Turbo şu an çizemedi, günlük ücretsiz hakkı dolmuş olabilir. Bu resmi yedek servis Pollinations çizdi, köşedeki damga onun."
-      : `Resmi ${cizen} modeli çizdi. Beğenmezsen “Başka bir tane” de, yeniden çizsin.`;
-  bul(".notlar").replaceChildren(satirYap("", not));
+  bul(".notlar").replaceChildren();
+  if (cizen === "Pollinations") return;
+  bul(".notlar").append(satirYap("", `Resmi ${cizen} modeli çizdi. Beğenmezsen “Başka bir tane” de, yeniden çizsin.`));
 }
 
 function anlasilanlariYaz(tarif, ressam, { cizim, ulasilamadi, fotografYeter }) {
