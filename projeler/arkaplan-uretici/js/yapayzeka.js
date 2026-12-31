@@ -30,7 +30,7 @@ const STILLER = {
 
 const KISA_STILLER = {
   canli: "cinematic photo",
-  piksel: "pixel art video game background",
+  piksel: "pixel art game scene",
   oyun: "isometric voxel game art",
   tarihi: "antique ink drawing on old parchment",
   doga: "beautiful nature landscape, cinematic photo",
@@ -48,9 +48,35 @@ const CANLILAR = new Set(
     "cat cats dog dogs kitten puppy wolf wolves fox bear bears deer horse horses camel lion tiger elephant giraffe monkey " +
     "gorilla rabbit bunny mouse rat squirrel hedgehog turtle tortoise frog snake lizard crocodile dinosaur bird birds eagle " +
     "owl parrot crow pigeon seagull stork duck goose chicken rooster penguin penguins flamingo fish shark whale dolphin " +
-    "octopus crab bee butterfly ant spider snail cow bull sheep goat donkey pig panda koala kangaroo hamster seal unicorn"
+    "octopus crab bee butterfly ant spider snail cow bull sheep goat donkey pig panda koala kangaroo hamster seal unicorn " +
+    "animal pet capybara llama alpaca otter beaver raccoon skunk badger sloth mole ferret weasel mongoose meerkat chinchilla " +
+    "hare gopher chipmunk marmot lemur ape baboon orangutan chimpanzee chimp leopard cheetah jaguar puma lynx panther hyena " +
+    "coyote jackal moose elk reindeer antelope gazelle zebra buffalo bison ox calf lamb foal pony mule boar hog piglet " +
+    "rhino rhinoceros hippo hippopotamus mammoth walrus orca squid jellyfish starfish seahorse shrimp lobster salmon tuna " +
+    "trout carp eel stingray piranha clownfish goldfish hawk falcon vulture swan peacock turkey hen chick gosling duckling " +
+    "ostrich emu heron pelican woodpecker hummingbird sparrow canary robin raven magpie bat iguana chameleon gecko alligator " +
+    "toad salamander newt cobra python worm beetle ladybug dragonfly grasshopper cricket mosquito fly wasp scorpion " +
+    "caterpillar caveman grandma grandpa grandmother grandfather mother father mom dad uncle aunt brother sister friend " +
+    "family neighbor farmer police policeman officer fireman firefighter pilot driver nurse scientist artist singer dancer " +
+    "player footballer goalkeeper cowboy viking gladiator prince princess clown baker butcher tailor sailor fisherman hunter " +
+    "monk nomad shepherd fairy elf dwarf giant troll goblin orc witcher superhero hero monster yeti dino trex cyborg android"
   ).split(" "),
 );
+
+const tekil = (soz) => soz.replace(/ies$/, "y").replace(/([^s])s$/, "$1");
+const canliMi = (ozne) => ozne.split(" ").some((soz) => CANLILAR.has(soz) || CANLILAR.has(tekil(soz)));
+
+const YERLER = {
+  school: "school building",
+  work: "office building",
+  home: "cozy house",
+  market: "street market",
+  shopping: "shop",
+  holiday: "beach",
+  vacation: "beach",
+  war: "battlefield",
+};
+const ESYALAR = { school: "wearing a school backpack", work: "carrying a briefcase", holiday: "carrying a suitcase" };
 
 const EYLEM_SAYILMAYAN = new Set(
   (
@@ -85,12 +111,23 @@ function karakteriBul(ingilizce) {
   const ozne = (yer === 0 ? sozler.slice(1) : sozler.slice(0, yer))
     .join(" ")
     .replace(/ (on|in|at|with|under|over) .*/, "");
-  if (!ozne || ozne.split(" ").some((soz) => CANLILAR.has(soz))) return null;
+  if (!ozne) return null;
   return {
     ozne,
+    canli: canliMi(ozne),
     eylem: yer === 0 ? sozler[0] : sozler.slice(yer).join(" "),
     ayrinti: EYLEM_AYRINTISI[sozler[yer].split("-").pop()],
   };
+}
+
+function gidileniBul(konu) {
+  const yol = konu
+    .toLowerCase()
+    .match(
+      /\b(?:going|walking|running|driving|flying|travell?ing|riding|coming)(?: back)? (?:to |towards? |)(?:the |a |an |his |her |its )?([a-z]+)$/,
+    );
+  if (!yol || (!/ (to|towards?) /.test(yol[0]) && !YERLER[yol[1]])) return null;
+  return { yer: YERLER[yol[1]] || yol[1], esya: ESYALAR[yol[1]] };
 }
 
 const konuyuTemizle = (ingilizce) => ingilizce.replace(/["“”]/g, "").replace(/[.!?\s]+$/, "");
@@ -98,24 +135,37 @@ const konuyuTemizle = (ingilizce) => ingilizce.replace(/["“”]/g, "").replace
 function istemKur(ingilizce, kategori) {
   const konu = konuyuTemizle(ingilizce);
   const karakter = karakteriBul(konu);
-  const tanim = karakter
-    ? `The main character is a real ${karakter.ozne} that is alive, with a cute expressive face and little arms and legs. ` +
-      `The ${karakter.ozne} itself is ${[karakter.eylem, karakter.ayrinti].filter(Boolean).join(", ")}; ` +
-      "this action is clearly visible. No humans. "
+  const gidilen = gidileniBul(konu);
+  const tanim =
+    karakter && !karakter.canli
+      ? `The main character is a real ${karakter.ozne} that is alive, with a cute expressive face and little arms and legs. ` +
+        `The ${karakter.ozne} itself is ${[karakter.eylem, karakter.ayrinti].filter(Boolean).join(", ")}; ` +
+        "this action is clearly visible. No humans. "
+      : "";
+  const yol = gidilen
+    ? `The main character is on the way, ${gidilen.esya ? `${gidilen.esya}, ` : ""}and the ${gidilen.yer} is clearly visible in the background. `
     : "";
   return (
-    `${konu}. ${tanim}The subject is fully visible near the center, shown literally. ` +
+    `${konu}. ${tanim}${yol}The subject is fully visible near the center, shown literally. ` +
+    "Everything named in the sentence can be seen in the picture. " +
     `Style: ${STILLER[kategori]}. Wallpaper composition, no text, no letters, no frame, no border.`
   );
 }
+
+const belirsiz = (ad) => (tekil(ad) !== ad ? ad : `${/^[aeiou]/.test(ad) ? "an" : "a"} ${ad}`);
 
 function kisaIstemKur(ingilizce, kategori) {
   const konu = konuyuTemizle(ingilizce);
   const karakter = karakteriBul(konu);
   if (!karakter) return `${konu}, ${KISA_STILLER[kategori]}`;
-  const { ozne, eylem } = karakter;
+  const { ozne, canli } = karakter;
+  const gidilen = gidileniBul(konu);
+  const eylem = gidilen
+    ? `${gidilen.esya ? `${gidilen.esya} ` : ""}walking to ${belirsiz(gidilen.yer)}`
+    : karakter.eylem;
+  if (canli) return `${belirsiz(ozne)} ${eylem}, ${KISA_STILLER[kategori]}`;
   const stil = kategori === "canli" ? "3d render" : KISA_STILLER[kategori];
-  return `${ozne} mascot, round ${ozne} body with eyes and mouth, ${eylem}, ${stil}`;
+  return `${ozne} mascot, ${ozne} body with eyes and mouth, ${eylem}, ${stil}`;
 }
 
 function bekle(ms, isaret) {

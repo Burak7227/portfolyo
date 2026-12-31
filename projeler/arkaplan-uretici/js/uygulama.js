@@ -57,7 +57,7 @@ function kucukResimleriCiz(metin, no, cizim) {
     const hedef = bul(`.kucuk-${ressam.kimlik}`);
     if (cizim && ressam.kimlik === durum.kategori) {
       [hedef.width, hedef.height] = [216, 216];
-      resmiOrt(hedef.getContext("2d"), cizim.resim, 216, 216);
+      resmiOrt(hedef.getContext("2d"), ressam.kimlik === "piksel" ? onizleme : cizim.resim, 216, 216);
       bostaCalistir(sonraki);
       return;
     }
@@ -156,13 +156,8 @@ async function sahneyiHazirla(tarif, cizim) {
 }
 
 function cizimiYerlestir(c, en, boy, cizim, ressam) {
-  if (ressam.kimlik !== "piksel") return resmiOrt(c, cizim.resim, en, boy);
-  const nokta = Math.round(Math.min(en, boy) / 216);
-  const kucuk = tuvalYap(en / nokta, boy / nokta);
-  const k = kucuk.getContext("2d");
-  resmiOrt(k, cizim.resim, kucuk.width, kucuk.height);
-  c.imageSmoothingEnabled = false;
-  c.drawImage(kucuk, 0, 0, en, boy);
+  if (ressam.kimlik === "piksel") pikselle(c, en, boy, cizim.resim);
+  else resmiOrt(c, cizim.resim, en, boy);
 }
 
 async function uret(sira = 1) {
