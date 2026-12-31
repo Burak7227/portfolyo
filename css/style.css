@@ -1007,6 +1007,7 @@ dd {
   position: absolute;
   inset: 0;
   padding: 24px;
+  outline: 18px solid transparent;
   backface-visibility: hidden;
   background: var(--beyaz);
   box-shadow: 14px 14px 0 var(--golge-1);
