@@ -109,8 +109,10 @@ function istemKur(ingilizce, kategori) {
 function kisaIstemKur(ingilizce, kategori) {
   const konu = konuyuTemizle(ingilizce);
   const karakter = karakteriBul(konu);
-  const ozet = karakter ? `a cute ${karakter.ozne} character ${karakter.eylem}` : konu;
-  return `${ozet}, ${KISA_STILLER[kategori]}`;
+  if (!karakter) return `${konu}, ${KISA_STILLER[kategori]}`;
+  const { ozne, eylem } = karakter;
+  const stil = kategori === "canli" ? "3d render" : KISA_STILLER[kategori];
+  return `${ozne} mascot, round ${ozne} body with eyes and mouth, ${eylem}, ${stil}`;
 }
 
 function bekle(ms, isaret) {
@@ -198,16 +200,18 @@ async function pollinationsCiz(istem, { en, boy }, tohum, isaret, haber) {
     });
     if (yanit.ok) return yanit.blob();
     if (![402, 429, 503].includes(yanit.status)) throw new Error(`pollinations ${yanit.status}`);
-    for (let kalan = Number(yanit.headers.get("Retry-After")) || 15; kalan > 0; kalan--) {
-      haber(`Yapay zekâ sırası bekleniyor: ${kalan} sn`);
-      await bekle(1000, isaret);
-    }
+    const kalan = (Number(yanit.headers.get("Retry-After")) || 15) + 1;
+    haber("Sıra bekleniyor", kalan);
+    await bekle(kalan * 1000, isaret);
+    haber("Yedek yapay zekâ çiziyor");
   }
   throw new Error("pollinations dolu");
 }
 
 const cizimler = new Map();
 const CIZIM_SINIRI = 12;
+const Z_DINLENME = 5 * 60 * 1000;
+let zUygunAn = 0;
 
 async function yapayZekaCiz({ metin, kategori, platform, sira, olcu, isaret, haber }) {
   const anahtarYap = (ekran) => [kucult(metin), kategori, ekran, sira].join("|");
@@ -215,7 +219,8 @@ async function yapayZekaCiz({ metin, kategori, platform, sira, olcu, isaret, hab
   const eldeki = cizimler.get(anahtar) || (platform === "bilgisayar" && cizimler.get(anahtarYap("bilgisayar2k")));
   if (eldeki) return eldeki;
 
-  haber("Kelimelerin çevriliyor");
+  haber("Cümlen çevriliyor");
+  await bekle(450, isaret);
   const ingilizce = await ingilizceyeCevir(metin, isaret).catch((hata) => {
     if (isaret.aborted) throw hata;
     return sozluktenCevir(metin);
@@ -223,12 +228,18 @@ async function yapayZekaCiz({ metin, kategori, platform, sira, olcu, isaret, hab
   const tohum = ozetle(anahtar);
 
   let sonuc;
-  haber("Yapay zekâ çiziyor");
-  try {
-    sonuc = { veri: await zImageCiz(istemKur(ingilizce, kategori), platform, tohum, isaret), cizen: "Z-Image Turbo" };
-  } catch (hata) {
-    if (isaret.aborted) throw hata;
-    console.warn("Z-Image çizemedi, yedek servise geçiliyor.", hata);
+  if (performance.now() >= zUygunAn) {
+    haber("Yapay zekâ çiziyor");
+    try {
+      const veri = await zImageCiz(istemKur(ingilizce, kategori), platform, tohum, isaret);
+      sonuc = { veri, cizen: "Z-Image Turbo" };
+    } catch (hata) {
+      if (isaret.aborted) throw hata;
+      console.warn("Z-Image çizemedi, yedek servise geçiliyor.", hata);
+      zUygunAn = performance.now() + Z_DINLENME;
+    }
+  }
+  if (!sonuc) {
     haber("Yedek yapay zekâ çiziyor");
     sonuc = {
       veri: await pollinationsCiz(kisaIstemKur(ingilizce, kategori), olcu, tohum, isaret, haber),

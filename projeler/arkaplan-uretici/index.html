@@ -142,6 +142,22 @@
               <div class="ekran">
                 <canvas id="onizleme" role="img" aria-label="Arka plan önizlemesi"></canvas>
                 <canvas id="canli-onizleme" role="img" aria-label="Hareketli arka plan önizlemesi" hidden></canvas>
+                <div class="bekleme" aria-hidden="true" hidden>
+                  <div class="bekleme-ic">
+                    <svg class="bekleme-cizim" viewBox="0 0 320 156">
+                      <path class="bekleme-cizgi" />
+                      <g class="bekleme-kalem">
+                        <path class="kalem-govde" d="M4-12 30-38l8 8L12-4z" />
+                        <path class="kalem-uc" d="M0 0 4-12l8 8z" />
+                      </g>
+                    </svg>
+                    <div class="bekleme-bilgi">
+                      <p class="bekleme-metin"></p>
+                      <p class="bekleme-satir"><span class="bekleme-yazi"></span> <span class="bekleme-sure"></span></p>
+                      <div class="bekleme-cubuk"><span class="bekleme-dolgu"></span></div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
             <p class="hazirlaniyor" aria-hidden="true">Hazırlanıyor...</p>
@@ -226,6 +242,7 @@
     <script src="js/ressamlar/minimal.js"></script>
     <script src="js/ressamlar/ebru.js"></script>
     <script src="js/video.js"></script>
+    <script src="js/bekleme.js"></script>
     <script src="js/uygulama.js"></script>
   </body>
 </html>

@@ -12,7 +12,6 @@ const canliTuval = bul("#canli-onizleme");
 const oynatDugmesi = bul("#oynat");
 const videoDugmesi = bul("#video");
 const durumYazisi = bul(".durum");
-const hazirlikYazisi = bul(".hazirlaniyor");
 
 const azHareket = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -119,33 +118,21 @@ function metniDenetle() {
 
 let uretimIptal = new AbortController();
 
-function haberVer(yazi) {
-  hazirlikYazisi.textContent = yazi;
-}
-
-async function yapayZekayaCizdir(tarif, ressam, sira, isaret) {
-  await bekle(450, isaret);
-  const bas = performance.now();
-  let asama = "";
-  const goster = () => haberVer(`${asama}: ${Math.round((performance.now() - bas) / 1000)} sn`);
-  const sayac = setInterval(() => asama && goster(), 1000);
-  try {
-    return await yapayZekaCiz({
-      metin: durum.metin,
-      kategori: ressam.kimlik,
-      platform: durum.platform,
-      olcu: tarif.olcu,
-      sira,
-      isaret,
-      haber(yazi) {
-        asama = /\d/.test(yazi) ? "" : yazi;
-        if (asama) goster();
-        else haberVer(yazi);
-      },
-    });
-  } finally {
-    clearInterval(sayac);
-  }
+function yapayZekayaCizdir(tarif, ressam, sira, isaret) {
+  let basladi = false;
+  return yapayZekaCiz({
+    metin: durum.metin,
+    kategori: ressam.kimlik,
+    platform: durum.platform,
+    olcu: tarif.olcu,
+    sira,
+    isaret,
+    haber(yazi, kalanSaniye) {
+      if (!basladi) beklemeyiBaslat(durum.metin);
+      basladi = true;
+      beklemeyiYaz(yazi, kalanSaniye);
+    },
+  });
 }
 
 async function sahneyiHazirla(tarif, cizim) {
@@ -193,7 +180,7 @@ async function uret(sira = 1) {
   bul(".kategori-aciklama").textContent = `${ressam.ad}: ${ressam.aciklama}.`;
   cihaz.dataset.cihaz = durum.platform.replace("2k", "");
   sahne.setAttribute("aria-busy", "true");
-  haberVer("Hazırlanıyor");
+  beklemeyiYaz("Hazırlanıyor");
   durumYazisi.textContent = "Arka plan hazırlanıyor.";
   await ekraniBekle();
   if (no !== isNo) return;
@@ -230,6 +217,7 @@ async function uret(sira = 1) {
     durumYazisi.textContent = "Bu resmi çizerken bir sorun çıktı. “Başka bir tane”yi dener misin?";
   }
   sahne.setAttribute("aria-busy", "false");
+  beklemeyiBitir();
 }
 
 const canli = { kareCiz: null, gecen: 0.12, sonZaman: 0, oynuyor: false, gorunur: true, istek: 0 };
